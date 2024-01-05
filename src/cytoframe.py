@@ -1,7 +1,7 @@
 #! /usr/bin/env python3
 
-import pandas as pd
 import numpy as np
+import pandas as pd
 
 @pd.api.extensions.register_dataframe_accessor("csm")
 class CytoFrame:
@@ -11,20 +11,6 @@ class CytoFrame:
 
     These attributes and methods can be accessed
     thus: myData.csm.motor_count or myData.csm.fn()
-
-    Attributes
-    ----------
-    motor_count : int
-        number of motors    
-    time : double
-        time after simulation start
-
-    Methods
-    -------
-    compute_com():
-        returns the centre of mass of the filaments
-    compute_radius():
-        computes the radius of the filament network
     """
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)
@@ -34,7 +20,7 @@ class CytoFrame:
 
     @staticmethod
     def _validate(obj):
-        # verify that the dataframe looks like a cytosim frame
+        # verify that the data looks like a cytosim frame
         if not isinstance(obj.index, pd.MultiIndex):
             raise AttributeError("Data must have two indices")
         if len(obj.columns) != 3:
