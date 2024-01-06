@@ -57,27 +57,25 @@ class CSMParser:
                                       r'(?P<ypos>\S+) +'
                                       r'(?P<curv>\S+)\n'
                                       )
-            comment_pattern = re.compile(r'^%')
+            time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
 
             for line in file_object:
-                # extra data if match
-                if data_pattern.match(line):
+                # extract data if match
+                if match := data_pattern.match(line):
                     filament_pos += 1 # position on the filament
-                    match = data_pattern.match(line)
                     filament_no = match.group('filament')
                     xpos = match.group('xpos')
                     ypos = match.group('ypos')
                     curv = match.group('curv')
-                    data_dict[(filament_no, filament_pos)] = [float(xpos),float(ypos),float(curv)]
+                    data_dict[(filament_no, filament_pos)] = [float(xpos),
+                                                              float(ypos),
+                                                              float(curv)]
 
                 # parse comments
-                elif comment_pattern.match(line):
-                    time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
-                    filament_start = re.compile(r'% + fiber f\d:\d+')
-                    if (filament_start.search(line)):
-                        filament_pos = 0
-                    elif (time_pattern.search(line)):
-                        time = float(time_pattern.search(line).group('time'))
+                elif line.startswith('%   fiber f'):
+                    filament_pos = 0
+                elif match := time_pattern.search(line): # obtain frame time
+                    time = float(match.group('time'))
 
         # convert data_dict into a CytoFrame object
         mux = pd.MultiIndex.from_tuples(data_dict.keys())
