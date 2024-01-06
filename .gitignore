@@ -1,1 +1,4 @@
 __pycache__/
+
+# data files have no business in the git repo
+/data/
