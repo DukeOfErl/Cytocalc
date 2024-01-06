@@ -68,7 +68,7 @@ class CSMParser:
                     xpos = match.group('xpos')
                     ypos = match.group('ypos')
                     curv = match.group('curv')
-                    data_dict[(filament_no, filament_pos)] = [xpos,ypos,curv]
+                    data_dict[(filament_no, filament_pos)] = [float(xpos),float(ypos),float(curv)]
 
                 # parse comments
                 elif comment_pattern.match(line):
@@ -90,7 +90,6 @@ class CSMParser:
 
         # append cytoframe attributes
         frame_data.csm.time = time
-        print(param_dict)
         for key, value in param_dict.items():
             setattr(frame_data.csm, key, value)
 
