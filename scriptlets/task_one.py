@@ -8,6 +8,9 @@ import os
 import sys
 import pandas as pd
 import matplotlib.pyplot as plt
+
+# add the module to syspath - hack to enable modularity
+sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
 from csmparser import CSMParser
 
 files = sys.argv[1:] # read filenames
