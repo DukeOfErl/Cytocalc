@@ -3,13 +3,13 @@
 import os
 import re
 import warnings
-import cytoframe
+import csmframe
 import pandas as pd
 
 class CSMParser:
     """
     Parses the cytosim trajectory file for a given frame
-    Returns an extended DataFrame object (CytoFrame)
+    Returns an extended DataFrame object (CSMFrame)
     """
     def _find_config(file):
         """ Finds configuration.cym file (if it exists) """
@@ -77,7 +77,7 @@ class CSMParser:
                 elif match := time_pattern.search(line): # obtain frame time
                     time = float(match.group('time'))
 
-        # convert data_dict into a CytoFrame object
+        # convert data_dict into a CSMFrame object
         mux = pd.MultiIndex.from_tuples(data_dict.keys())
         frame_data = pd.DataFrame(list(data_dict.values()), index=mux)
 
@@ -86,7 +86,7 @@ class CSMParser:
             config_file = CSMParser._find_config(file)
             param_dict = CSMParser._config_parse(config_file)
 
-        # append cytoframe attributes
+        # append csmframe attributes
         frame_data.csm.time = time
         for key, value in param_dict.items():
             setattr(frame_data.csm, key, value)

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 @pd.api.extensions.register_dataframe_accessor("csm")
-class CytoFrame:
+class CSMFrame:
     """
     Extends pandas dataframe (csm namespace)
     to hold information of cytosim frames
