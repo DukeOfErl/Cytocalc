@@ -1,4 +1,6 @@
 #! /usr/bin/env python3
+# Contains classes CSMParser (for parsing trajectory file: report####.txt)
+# and CYMParser (for parsing simulation parameters: configurations.cym)
 
 import os
 import re
@@ -11,39 +13,6 @@ class CSMParser:
     Parses the cytosim trajectory file for a given frame
     Returns an extended DataFrame object (CSMFrame)
     """
-    def _find_config(file):
-        """ Finds configuration.cym file (if it exists) """
-        dir_path = os.path.dirname(file)
-        config_file = os.path.join(dir_path, "configuration.cym")
-        if os.path.isfile(config_file):
-            return config_file
-        else:
-            warnings.warn("No configuration files found")
-            return False
-
-    def _config_parse(file):
-        """ Parses configuration file using regex to get params """
-        # construct a regex dictionary
-        rx_dict = {
-                'motor_count':re.compile(r'new (?P<motor_count>\d+) couple motor')
-                }
-        # parse each line to obtain properties
-        def _parse_line(line):
-            for key,rx in rx_dict.items():
-                match = rx.search(line)
-                if match:
-                    return key, match
-            return None, None # no match
-
-        with open(file, 'r') as file_object:
-            param_dictionary = {}
-            for line in file_object:
-                key, match = _parse_line(line)
-                if key in rx_dict: # set the simulation parameters
-                    param_dictionary[key] = float(match.group(key))
-
-        return param_dictionary
-
     def parsetxt(file):
         """ Parses the cytosim trajectory file """
         data_dict = {} # dictionary to store the dataframe object
@@ -81,14 +50,35 @@ class CSMParser:
         mux = pd.MultiIndex.from_tuples(data_dict.keys())
         frame_data = pd.DataFrame(list(data_dict.values()), index=mux)
 
-        # check if configuration file exists and attempt to parse
-        if CSMParser._find_config(file):
-            config_file = CSMParser._find_config(file)
-            param_dict = CSMParser._config_parse(config_file)
-
         # append csmframe attributes
         frame_data.csm.time = time
-        for key, value in param_dict.items():
-            setattr(frame_data.csm, key, value)
-
         return frame_data
+
+
+class CYMParser:
+    """
+    A Class for parsin the configuration file (configuration.cym)
+    Returns a dictionary that can be used in a CSMSimulation
+    """
+    def parse_config(file):
+        """ Parses configuration file using regex to get params """
+        # construct a regex dictionary
+        rx_dict = {
+                'motor_count':re.compile(r'new (?P<motor_count>\d+) couple motor')
+                }
+        # parse each line to obtain properties
+        def _parse_line(line):
+            for key,rx in rx_dict.items():
+                match = rx.search(line)
+                if match:
+                    return key, match
+            return None, None # no match
+
+        with open(file, 'r') as file_object:
+            param_dictionary = {}
+            for line in file_object:
+                key, match = _parse_line(line)
+                if key in rx_dict: # set the simulation parameters
+                    param_dictionary[key] = float(match.group(key))
+
+        return param_dictionary

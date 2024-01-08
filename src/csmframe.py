@@ -15,7 +15,6 @@ class CSMFrame:
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)
         self._obj = pandas_obj
-        self.motor_count = None # number of motors
         self.time = None # time after simulation started
 
     @staticmethod
