@@ -26,5 +26,4 @@ plt.xlabel('Time (s)')
 plt.ylabel(r'Radius ($\mu$m)')
 plt.title(f'Network Size ({motors} motors)')
 
-plt.savefig('task1_size_vs_time.png')
-
+plt.savefig(f't1_r-t_{motors}.png')
