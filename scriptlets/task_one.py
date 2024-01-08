@@ -1,11 +1,12 @@
 #! /usr/bin/env python3
 # computes the radius of cytoskeletal network for a set of files
 # and plot R vs time
-# Run `../src/task_one ../data/<folder>/*.txt` in plots/ directory
-# Ex: ../src/task_one.py data/2022_01_11_16_03_50/*.txt
+# Run `../src/task_one ../data/<folder>/ in plots/ directory
+# Ex: ../src/task_one.py data/2022_01_11_16_03_50
 
 import os
 import sys
+import glob
 import pandas as pd
 import matplotlib.pyplot as plt
 from multiprocessing import Process, Manager
@@ -13,9 +14,17 @@ from multiprocessing import Process, Manager
 # add the module to syspath - hack to enable modularity
 sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
 from csmparser import CSMParser
+from csmparser import CYMParser
 
-files = sys.argv[1:] # read filenames
+dir = sys.argv[1] # read foldername
 motors = None
+
+traj_files = glob.glob(dir+'/*.txt') # get the trajectory files
+config_file = dir+'/configuration.cym'
+
+# get the number of motors
+simulation_params = CYMParser.parse_config(config_file)
+motors = int(simulation_params['motor_count'])
 
 # create a shared memory dict
 r_vs_t = Manager().dict()
@@ -27,7 +36,7 @@ def get_frame_radius(dictionary,file):
 
 # spawn processes for each file, multithreaded analysis
 if __name__ == '__main__':
-    job = [Process(target=get_frame_radius, args=(r_vs_t, file)) for file in files]
+    job = [Process(target=get_frame_radius, args=(r_vs_t, file)) for file in traj_files]
     _ = [p.start() for p in job]
     _ = [p.join() for p in job]
 
