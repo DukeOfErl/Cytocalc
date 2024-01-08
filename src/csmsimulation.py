@@ -2,8 +2,9 @@
 # A CSMSimulation is a collection of CSMFrames and the
 # simulation parameters (read from configurations.cym)
 
-from bisect import insort
 import csmframe
+from scipy.stats import linregress
+from bisect import insort
 
 class CSMSimulation:
     """
@@ -19,3 +20,12 @@ class CSMSimulation:
         """ Adds a CSMFrame to the simulation
         at the correct time (frame1.time < frame2.time)"""
         insort(self.frames, csmframe, key=lambda x: x.time)
+
+    def contraction_rate(self, start_frame=None, end_frame=None):
+        time = []
+        radius = []
+        for frame in self.frames[start_frame:end_frame]:
+            time.append(frame.time)
+            radius.append(frame.compute_radius)
+        fit = linregress(time, radius)
+        return fit.slope
