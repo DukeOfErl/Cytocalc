@@ -7,7 +7,6 @@
 import os
 import sys
 import glob
-import pandas as pd
 import matplotlib.pyplot as plt
 from multiprocessing import Process, Manager
 
@@ -43,7 +42,7 @@ if __name__ == '__main__':
 # sort the dict
 r_vs_t = dict(sorted(r_vs_t.items()))
 
-plt.plot(pd.DataFrame(r_vs_t.values(), index=r_vs_t.keys()), '--o')
+plt.plot(r_vs_t.keys(), r_vs_t.values(), '--o')
 plt.xlabel('Time (s)')
 plt.ylabel(r'Radius ($\mu$m)')
 plt.title(f'Network Size ({motors} motors)')
