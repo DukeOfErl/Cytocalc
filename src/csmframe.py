@@ -10,7 +10,7 @@ class CSMFrame:
     to hold information of cytosim frames
 
     These attributes and methods can be accessed
-    thus: myData.csm.motor_count or myData.csm.fn()
+    thus: myData.csm.time or myData.csm.fn()
     """
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)

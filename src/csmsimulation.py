@@ -14,18 +14,18 @@ class CSMSimulation:
 
     def __init__(self):
         self.frames = [] # list containing cytosim frames
-        self.parameters = {} # dict containing simulation
+        self.params = {} # dict containing simulation
 
     def add_frame(self, csmframe):
         """ Adds a CSMFrame to the simulation
         at the correct time (frame1.time < frame2.time)"""
-        insort(self.frames, csmframe, key=lambda x: x.time)
+        insort(self.frames, csmframe, key=lambda x: x.csm.time)
 
     def contraction_rate(self, start_frame=None, end_frame=None):
         time = []
         radius = []
         for frame in self.frames[start_frame:end_frame]:
-            time.append(frame.time)
-            radius.append(frame.compute_radius)
+            time.append(frame.csm.time)
+            radius.append(frame.csm.compute_radius())
         fit = linregress(time, radius)
         return fit.slope
