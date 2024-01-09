@@ -3,6 +3,7 @@
 # simulation parameters (read from configurations.cym)
 
 import csmframe
+import warnings
 from scipy.stats import linregress
 from bisect import insort
 
@@ -21,11 +22,14 @@ class CSMSimulation:
         at the correct time (frame1.time < frame2.time)"""
         insort(self.frames, csmframe, key=lambda x: x.csm.time)
 
-    def contraction_rate(self, start_frame=None, end_frame=None):
+    def contraction_rate(self, start_frame=None, end_frame=None, r_sq = 0.9):
         time = []
         radius = []
         for frame in self.frames[start_frame:end_frame]:
             time.append(frame.csm.time)
             radius.append(frame.csm.compute_radius())
         fit = linregress(time, radius)
+        # warn if R^2 value is low
+        if (fit.rvalue)**2 <= r_sq:
+            warnings.warn('R-square value is too low!')
         return fit.slope
