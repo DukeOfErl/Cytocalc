@@ -42,7 +42,7 @@ if __name__ == '__main__':
 # sort the dict
 r_vs_t = dict(sorted(r_vs_t.items()))
 
-plt.plot(r_vs_t.keys(), r_vs_t.values(), '--o')
+plt.plot(r_vs_t.keys(), r_vs_t.values(), '--o', color='black', linewidth=1)
 plt.xlabel('Time (s)')
 plt.ylabel(r'Radius ($\mu$m)')
 plt.title(f'Network Size ({motors} motors)')
