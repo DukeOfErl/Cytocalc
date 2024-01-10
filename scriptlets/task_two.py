@@ -4,7 +4,9 @@
 import os
 import sys
 import glob
+import numpy as np
 import matplotlib.pyplot as plt
+from scipy.optimize import curve_fit
 from multiprocessing import Process, Manager
 
 # add the module to syspath - hack to enable modularity
@@ -12,10 +14,15 @@ sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
 from csmparser import CSMParser
 from csmparser import CYMParser
 from csmsimulation import CSMSimulation
+from helper import theoretical_cont_rate as thr
 
 FRAMES = 4 # number of frames to use for contraction rate calculation
+BUCKLE = 4.5 # buckle threshold
 
 dirs = sys.argv[1:] # dirs containing simulations
+
+############ Analysis of Simulation Data ###########
+
 cr_vs_motors = Manager().dict() # shared dictionary
 
 def get_cont_rate(dictionary, dir):
@@ -40,9 +47,25 @@ if __name__ == '__main__':
 # sort the dict
 cr_vs_motors = dict(sorted(cr_vs_motors.items()))
 
-plt.plot(cr_vs_motors.keys(), cr_vs_motors.values(), '--o')
+############ Theoretical Prediction ###############
+
+config = dirs[0]+'/configuration.cym' # choose a config file
+sim_params = CYMParser.parse_config(config)
+
+def thr_optimize(m_count, scale):
+    c_count = 50000 - 5*m_count # check paper for relation
+    return thr(m_count,c_count,sim_params,BUCKLE,scale)
+
+# find optimal scale factor
+popt,_ = curve_fit(thr_optimize, list(cr_vs_motors.keys()), list(cr_vs_motors.values()))
+scale = popt[0]
+th_motors = np.linspace(0,10000,100) # theoretical number of motors
+th_cont_rate = np.vectorize(thr_optimize, excluded=['scale'])(th_motors, scale)
+
+plt.plot(cr_vs_motors.keys(), cr_vs_motors.values(), '.', label='Simulations', color='black')
+plt.plot(th_motors, th_cont_rate, label='Theory', color='black', linewidth=1)
 plt.xlabel('Number of Motors')
 plt.ylabel(r'Contraction Rate ($\mu$ms$^{-1}$)')
 plt.title('Contraction Rate vs Number of Motors')
-
-plt.savefig('t2_cont-motors.png')
+plt.legend()
+plt.savefig('t2_c_rate-motors.png')
