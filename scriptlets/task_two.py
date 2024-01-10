@@ -62,10 +62,29 @@ scale = popt[0]
 th_motors = np.linspace(0,10000,100) # theoretical number of motors
 th_cont_rate = np.vectorize(thr_optimize, excluded=['scale'])(th_motors, scale)
 
-plt.plot(cr_vs_motors.keys(), cr_vs_motors.values(), '.', label='Simulations', color='black')
-plt.plot(th_motors, th_cont_rate, label='Theory', color='black', linewidth=1)
-plt.xlabel('Number of Motors')
-plt.ylabel(r'Contraction Rate ($\mu$ms$^{-1}$)')
+############ Plotting ###################$
+
+fig = plt.figure()    
+ax1 = fig.add_subplot(111)    
+ax2 = ax1.twiny()
+
+ax1.plot(cr_vs_motors.keys(), cr_vs_motors.values(), '.', label='Simulations', color='black')
+ax1.plot(th_motors, th_cont_rate, label='Theory', color='black', linewidth=1)
+
+ax2Ticks = ax1.get_xticks()
+
+def tick_function(X):
+    return [50000 - 5*x for x in X]
+
+ax2.set_xticks(ax2Ticks)
+ax2.set_xbound(ax1.get_xbound())
+ax2.set_xticklabels(tick_function(ax2Ticks))
+
+ax1.set_xlabel('Number of Motors')
+ax2.set_xlabel('Number of Connectors')
+ax1.set_ylabel(r'Contraction Rate ($\mu$ms$^{-1}$)')
+
+ax1.legend()
 plt.title('Contraction Rate vs Number of Motors')
-plt.legend()
+plt.tight_layout(w_pad=3)
 plt.savefig('t2_c_rate-motors.png')
