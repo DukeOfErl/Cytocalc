@@ -16,8 +16,8 @@ from csmparser import CYMParser
 from csmsimulation import CSMSimulation
 from helper import theoretical_cont_rate as thr
 
-FRAMES = 4 # number of frames to use for contraction rate calculation
-BUCKLE = 4.5 # buckle threshold
+FRAMES = 7 # number of frames to use for contraction rate calculation
+BUCKLE = 3 # buckle threshold
 
 dirs = sys.argv[1:] # dirs containing simulations
 
@@ -35,7 +35,7 @@ def get_cont_rate(dictionary, dir):
     # process the frames
     for file in traj_files:
         sim.add_frame(CSMParser.parsetxt(file))
-    dictionary[motors] = sim.contraction_rate(0,FRAMES) # add to dict
+    dictionary[motors] = sim.contraction_rate(0,FRAMES, 0.95) # add to dict
 
 # spawn a process for each directory
 if __name__ == '__main__':
@@ -81,7 +81,7 @@ ax2.set_xbound(ax1.get_xbound())
 ax2.set_xticklabels(tick_function(ax2Ticks))
 
 ax1.set_xlabel('Number of Motors')
-ax2.set_xlabel('Number of Connectors')
+ax2.set_xlabel('Number of Crosslinkers')
 ax1.set_ylabel(r'Contraction Rate ($\mu$ms$^{-1}$)')
 
 ax1.legend()

@@ -28,14 +28,14 @@ def thr_motors(m_count,buckle_thresh):
 
 get_cont_rate = np.vectorize(thr_motors, excluded=['buckle_thresh'])
 # contraction rate for actual data (used in paper)
-cont_rate_actual = -1*get_cont_rate(motors, 10)
+cont_rate_actual = -1*get_cont_rate(motors, 11)
 cont_rate_actual = min/(cont_rate_actual.min())*cont_rate_actual # scale to -1
 # contraction rate for new data (used in tasks)
-cont_rate_new = -1*get_cont_rate(motors, 4.5)
+cont_rate_new = -1*get_cont_rate(motors, 3)
 cont_rate_new = min/(cont_rate_new.min())*cont_rate_new
 
-plt.plot(motors,cont_rate_new, label = 'Buckle Threshold = 4.5', color='black', linewidth=1)
-plt.plot(motors,cont_rate_actual, '-.', label = 'Buckle Threshold = 10', color='black', linewidth=1)
+plt.plot(motors,cont_rate_new, label = 'Buckle Threshold = 3', color='black', linewidth=1)
+plt.plot(motors,cont_rate_actual, '-.', label = 'Buckle Threshold = 11', color='black', linewidth=1)
 plt.ylabel('Contraction Rate (scaled)')
 plt.xlabel('Number of Motors')
 plt.title('Theoretical Contraction Rate vs Motor Count')
