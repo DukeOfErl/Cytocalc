@@ -19,31 +19,60 @@ class CSMParser:
         filament_pos = 0 # point of the filament
         time = 0
 
+        def _generate_data_pattern(*args):
+            """
+            generates a compiled regex to parse data
+            such that match.group(arg) returns the value
+            of the corresponding arg
+            """
+            arg_string = r''
+            for arg in args:
+                arg_string += r' +'
+                arg_string += r'(?P<' + arg + r'>\S+)'
+            arg_string += r'\n'
+            return re.compile(arg_string)
+
+        def _get_position(data_match):
+            """
+            obtains 2D or 3D position from parsed
+            data string
+            """
+            position = []
+            position.append(match.group('posX'))
+            position.append(match.group('posY'))
+            xpos = match.group('posY')
+            if 'posZ' in data_match.groupdict().keys():
+                position.append(match.group('posZ'))
+            return position
+
         with open(file, 'r') as file_object:
             # define the regex patterns
-            data_pattern = re.compile(r' + (?P<filament>\d+) +'
-                                      r'(?P<xpos>\S+) +'
-                                      r'(?P<ypos>\S+) +'
-                                      r'(?P<curv>\S+)\n'
-                                      )
+            data_pattern = None # read from file
             time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
 
+            indexLine = 0
             for line in file_object:
+                if data_pattern == None:
+                    if indexLine == 1:
+                        data_args = line.split()
+                        data_args.remove(r'%')
+                        data_pattern = _generate_data_pattern(*data_args)
+                        indexLine = 0
+
+                    if line.startswith('% report'):
+                        indexLine = 1
+
+
                 # extract data if match
-                if match := data_pattern.match(line):
+                elif match := data_pattern.match(line):
                     filament_pos += 1 # position on the filament
-                    filament_no = match.group('filament')
-                    xpos = match.group('xpos')
-                    ypos = match.group('ypos')
-                    curv = match.group('curv')
-                    data_dict[(filament_no, filament_pos)] = [float(xpos),
-                                                              float(ypos),
-                                                              float(curv)]
+                    object_no = match.group('identity')
+                    data_dict[(object_no, filament_pos)] = _get_position(match)
 
                 # parse comments
                 elif line.startswith('%   fiber f'):
                     filament_pos = 0
-                elif match := time_pattern.search(line): # obtain frame time
+                if match := time_pattern.search(line): # obtain frame time
                     time = float(match.group('time'))
 
         # convert data_dict into a CSMFrame object
