@@ -22,8 +22,8 @@ class CSMFrame:
         # verify that the data looks like a cytosim frame
         if not isinstance(obj.index, pd.MultiIndex):
             raise AttributeError("Data must have two indices")
-        if len(obj.columns) != 3:
-            raise AttributeError("Data must have three columns")
+        # if len(obj.columns) != 3:
+        #     raise AttributeError("Data must have three columns")
 
     def compute_com(self):
         """ returns centre of mass of filaments (uniform mass) """
