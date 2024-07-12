@@ -4,6 +4,7 @@
 
 import csmframe
 import warnings
+import numpy as np
 from scipy.stats import linregress
 from bisect import insort
 
@@ -33,3 +34,16 @@ class CSMSimulation:
         if (fit.rvalue)**2 <= r_sq:
             warnings.warn('R-square value is too low!')
         return fit.slope
+
+    def compute_msd(self, start_frame=0, end_frame=None, log_log=True):
+        msd_vs_time = {}
+        init_disp = self.frames[start_frame].csm._npobj
+        for frame in self.frames[start_frame+1:end_frame]:
+            time = frame.csm.time
+            disp = frame.csm._npobj - init_disp
+            msd = np.mean(np.sum(disp**2, axis=1))
+            if log_log:
+                msd_vs_time[np.log10(time)] = np.log10(msd)
+            else:
+                msd_vs_time[time] = msd
+        return msd_vs_time

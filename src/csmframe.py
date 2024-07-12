@@ -15,6 +15,7 @@ class CSMFrame:
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)
         self._obj = pandas_obj
+        self._npobj = self._obj.to_numpy(dtype=float)
         self.time = None # time after simulation started
 
     @staticmethod
@@ -27,12 +28,13 @@ class CSMFrame:
 
     def compute_com(self):
         """ returns centre of mass of filaments (uniform mass) """
-        return np.array([self._obj[0].mean(), self._obj[1].mean()])
+        return np.mean(self._npobj, axis=0)
+        # return np.array([pd.to_numeric(self._obj[0]).mean(), pd.to_numeric(self._obj[1]).mean()])
 
     def compute_radius(self):
         """ returns a measure of radius of filaments """
         # get position vectors of all points
-        radial_vectors = self._obj.iloc[:,0:2] - self.compute_com()
+        radial_vectors = self._npobj - self.compute_com()
         radial_dist = np.linalg.norm(radial_vectors, axis=1)
         radius = np.sqrt(2*np.mean(radial_dist**2))
         return radius
