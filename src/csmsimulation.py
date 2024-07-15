@@ -5,6 +5,7 @@
 import csmframe
 import warnings
 import numpy as np
+import pandas as pd
 from scipy.stats import linregress
 from bisect import insort
 
@@ -35,11 +36,15 @@ class CSMSimulation:
             warnings.warn('R-square value is too low!')
         return fit.slope
 
-    def compute_msd(self, start_frame=0, end_frame=None, log_log=True):
+    def compute_msd(self, start_frame=0, end_frame=None, log_log=False):
+        if end_frame is None:
+            end_frame = len(self.frames)
+        init_frame = self.frames[start_frame]
+        init_disp = init_frame.csm._npobj
+
         msd_vs_time = {}
-        init_disp = self.frames[start_frame].csm._npobj
         for frame in self.frames[start_frame+1:end_frame]:
-            time = frame.csm.time
+            time = round(frame.csm.time - init_frame.csm.time,4) # time diff between start and curr frame
             disp = frame.csm._npobj - init_disp
             msd = np.mean(np.sum(disp**2, axis=1))
             if log_log:
@@ -47,3 +52,28 @@ class CSMSimulation:
             else:
                 msd_vs_time[time] = msd
         return msd_vs_time
+
+    def compute_time_avg_msd(self, start_frame=0, end_frame=None, log_log=False, compute_every=1):
+        """
+        Computes a 'time averaged MSD' i.e using all distinct displacements to extract more data.
+        See [1] for futher details
+
+        [1] https://en.wikipedia.org/wiki/Mean_squared_displacement#Definition_of_MSD_for_time_lags
+        """
+        if end_frame is None:
+            end_frame = len(self.frames)
+
+        def _average_keys(list_of_MSDs):
+            """ Averages the value of each key
+
+            Eg: input: [{1:10, 2:15, 3:20},{1:20, 2:5},{1:3}]
+            output: [{1:11, 2:10, 3:20}]
+            """
+            df = pd.DataFrame([x for x in list_of_MSDs])
+            return df.mean()
+
+        msd_runs = [] # contains msd_vs_time dicts with different starting time
+        for i in list(range(start_frame,end_frame,compute_every)):
+            msd_runs.append(self.compute_msd(i,end_frame,log_log))
+        msd_vs_DeltaT = _average_keys(msd_runs)
+        return msd_vs_DeltaT
