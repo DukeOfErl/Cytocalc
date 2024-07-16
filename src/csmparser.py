@@ -13,7 +13,14 @@ class CSMParser:
     Parses the cytosim trajectory file for a given frame
     Returns an extended DataFrame object (CSMFrame)
     """
-    def parsetxt(file):
+    def __init__(self):
+        pass
+    def parse_frameFile(self,filename):
+        with open(filename, 'r') as frame:
+            csmframe = self.parse_frame(frame)
+        return csmframe
+
+    def parse_frame(self,frame_data):
         """ Parses the cytosim trajectory file """
         data_dict = {} # dictionary to store the dataframe object
         filament_pos = 0 # point of the filament
@@ -45,35 +52,38 @@ class CSMParser:
                 position.append(match.group('posZ'))
             return position
 
-        with open(file, 'r') as file_object:
-            # define the regex patterns
-            data_pattern = None # read from file
-            time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
+        # define the regex patterns
+        data_pattern = None # read from file
+        time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
 
-            indexLine = 0
-            for line in file_object:
-                if data_pattern == None:
-                    if indexLine == 1:
-                        data_args = line.split()
-                        data_args.remove(r'%')
-                        data_pattern = _generate_data_pattern(*data_args)
-                        indexLine = 0
+        indexLine = 0
+        for line in frame_data:
+            if match := time_pattern.search(line): # obtain frame time
+                time = float(match.group('time'))
 
-                    if line.startswith('% report'):
-                        indexLine = 1
+            if data_pattern == None:
+                if indexLine == 1:
+                    data_args = line.split()
+                    data_args.remove(r'%')
+                    data_pattern = _generate_data_pattern(*data_args)
+                    indexLine = 0
+
+                if line.startswith('% report'):
+                    indexLine = 1
 
 
-                # extract data if match
-                elif match := data_pattern.match(line):
-                    filament_pos += 1 # position on the filament
-                    object_no = match.group('identity')
-                    data_dict[(object_no, filament_pos)] = _get_position(match)
+            # extract data if match
+            elif match := data_pattern.match(line):
+                filament_pos += 1 # position on the filament
+                object_no = match.group('identity')
+                data_dict[(object_no, filament_pos)] = _get_position(match)
 
-                # parse comments
-                elif line.startswith('%   fiber f'):
-                    filament_pos = 0
-                if match := time_pattern.search(line): # obtain frame time
-                    time = float(match.group('time'))
+            # parse comments
+            elif line.startswith('%   fiber f'):
+                filament_pos = 0
+
+            if line.startswith('% end'):
+                break
 
         # convert data_dict into a CSMFrame object
         mux = pd.MultiIndex.from_tuples(data_dict.keys())
