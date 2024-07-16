@@ -28,7 +28,7 @@ def get_msd(list, dir):
     sim = CSMSimulation()
     # process the frames
     for file in traj_files:
-        sim.add_frame(CSMParser.parsetxt(file))
+        sim.add_frame(CSMParser.parsetxt(filename=file))
     list.append(sim.compute_time_avg_msd(log_log=False))
 
 if __name__ == '__main__':
@@ -43,8 +43,8 @@ msd_ensemble_avg = df.mean()
 
 msd_ensemble_avg.plot(loglog=True, legend=False)
 # plt.axline((0,0),slope=1)
-plt.plot([0.1,1],[0.001,0.01])
+# plt.plot([0.1,1],[0.001,0.01])
 plt.xlabel('Time difference')
 plt.ylabel('MSD')
-plt.show()
+# plt.show()
 # plt.savefig('plot.png')
