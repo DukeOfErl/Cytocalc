@@ -29,7 +29,7 @@ def get_msd(list, dir):
     # process the frames
     for file in traj_files:
         sim.add_frame(CSMParser.parsetxt(file))
-    list.append(sim.compute_msd(log_log=False))
+    list.append(sim.compute_time_avg_msd(log_log=False))
 
 if __name__ == '__main__':
     job = [Process(target=get_msd , args=(msd_vs_time_trials, dir))
@@ -39,8 +39,12 @@ if __name__ == '__main__':
 
 df = pd.DataFrame([x for x in msd_vs_time_trials])
 msd_ensemble_avg = df.mean()
-msd_ensemble_avg.plot(loglog=False, legend=False)
-# for run in msd_vs_time_trials:
-#     plt.plot(run.keys(), run.values())
-# plt.show()
+# print(msd_ensemble_avg)
+
+msd_ensemble_avg.plot(loglog=True, legend=False)
+# plt.axline((0,0),slope=1)
+plt.plot([0.1,1],[0.001,0.01])
+plt.xlabel('Time difference')
+plt.ylabel('MSD')
+plt.show()
 # plt.savefig('plot.png')
