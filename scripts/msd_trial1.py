@@ -27,8 +27,9 @@ def get_msd(list, dir):
     config_file = dir+'/configuration.cym'
     sim = CSMSimulation()
     # process the frames
+    parser = CSMParser()
     for file in traj_files:
-        sim.add_frame(CSMParser.parsetxt(filename=file))
+        sim.add_frame(parser.parse_frameFile(filename=file))
     list.append(sim.compute_time_avg_msd(log_log=False))
 
 if __name__ == '__main__':
