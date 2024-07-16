@@ -31,23 +31,20 @@ r_vs_t = Manager().dict()
 # parse and extract radius vs time
 def get_frame_radius(dictionary,file):
     data = CSMParser.parsetxt(file)
-    print(data.shape)
-    # dictionary[data.csm.time] = data.csm.compute_radius()
+    dictionary[data.csm.time] = data.csm.compute_radius()
 
-# # spawn processes for each file, multithreaded analysis
-# # if __name__ == '__main__':
-# #     job = [Process(target=get_frame_radius, args=(r_vs_t, file)) for file in traj_files]
-# #     _ = [p.start() for p in job]
-# #     _ = [p.join() for p in job]
+spawn processes for each file, multithreaded analysis
+if __name__ == '__main__':
+    job = [Process(target=get_frame_radius, args=(r_vs_t, file)) for file in traj_files]
+    _ = [p.start() for p in job]
+    _ = [p.join() for p in job]
 
-for file in traj_files:
-    get_frame_radius(r_vs_t, file)
 # sort the dict
 r_vs_t = dict(sorted(r_vs_t.items()))
 
-# plt.plot(r_vs_t.keys(), r_vs_t.values(), '--o', color='black', linewidth=1)
-# plt.xlabel('Time (s)')
-# plt.ylabel(r'Radius ($\mu$m)')
-# plt.title(f'Network Size ({motors} motors)')
+plt.plot(r_vs_t.keys(), r_vs_t.values(), '--o', color='black', linewidth=1)
+plt.xlabel('Time (s)')
+plt.ylabel(r'Radius ($\mu$m)')
+plt.title(f'Network Size ({motors} motors)')
 
-# plt.savefig(f't1_r-t_{motors}.png')
+plt.savefig(f't1_r-t_{motors}.png')
