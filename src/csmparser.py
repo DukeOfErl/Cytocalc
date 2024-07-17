@@ -71,6 +71,8 @@ class CSMParser:
             xpos = match.group('posY')
             if 'posZ' in data_match.groupdict().keys():
                 position.append(match.group('posZ'))
+            else:
+                position.append(0)
             return position
 
         # define the regex patterns
