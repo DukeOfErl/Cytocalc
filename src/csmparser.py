@@ -4,8 +4,10 @@
 
 import os
 import re
+import io
 import warnings
 import csmframe
+from csmsimulation import CSMSimulation
 import pandas as pd
 
 class CSMParser:
@@ -19,6 +21,25 @@ class CSMParser:
         with open(filename, 'r') as frame:
             csmframe = self.parse_frame(frame)
         return csmframe
+
+    def parse_simFile(self,filename):
+        """
+        Parses cytosim trajectory file generated using `report`
+
+        Returns a CSMSimulation
+        """
+        sim = CSMSimulation()
+        with open(filename, 'r') as file_object:
+            for line in file_object:
+                if line.startswith('% frame'):
+                    frame_data = ""
+                    line = file_object.readline()
+                    while not line.startswith('% end'):
+                        frame_data+=line
+                        line = file_object.readline()
+                    frame_data = io.StringIO(frame_data)
+                    sim.add_frame(self.parse_frame(frame_data))
+        return sim
 
     def parse_frame(self,frame_data):
         """ Parses the cytosim trajectory file """
@@ -81,9 +102,6 @@ class CSMParser:
             # parse comments
             elif line.startswith('%   fiber f'):
                 filament_pos = 0
-
-            if line.startswith('% end'):
-                break
 
         # convert data_dict into a CSMFrame object
         mux = pd.MultiIndex.from_tuples(data_dict.keys())

@@ -36,7 +36,7 @@ class CSMSimulation:
             warnings.warn('R-square value is too low!')
         return fit.slope
 
-    def compute_msd(self, start_frame=0, end_frame=None, log_log=False):
+    def compute_msd(self, start_frame=0, end_frame=None):
         if end_frame is None:
             end_frame = len(self.frames)
         init_frame = self.frames[start_frame]
@@ -47,13 +47,10 @@ class CSMSimulation:
             time = round(frame.csm.time - init_frame.csm.time,4) # time diff between start and curr frame
             disp = frame.csm._npobj - init_disp
             msd = np.mean(np.sum(disp**2, axis=1))
-            if log_log:
-                msd_vs_time[np.log10(time)] = np.log10(msd)
-            else:
-                msd_vs_time[time] = msd
+            msd_vs_time[time] = msd
         return msd_vs_time
 
-    def compute_time_avg_msd(self, start_frame=0, end_frame=None, log_log=False, compute_every=1):
+    def compute_time_avg_msd(self, start_frame=0, end_frame=None, compute_every=1):
         """
         Computes a 'time averaged MSD' i.e using all distinct displacements to extract more data.
         See [1] for futher details
@@ -74,6 +71,6 @@ class CSMSimulation:
 
         msd_runs = [] # contains msd_vs_time dicts with different starting time
         for i in list(range(start_frame,end_frame,compute_every)):
-            msd_runs.append(self.compute_msd(i,end_frame,log_log))
+            msd_runs.append(self.compute_msd(i,end_frame))
         msd_vs_DeltaT = _average_keys(msd_runs)
         return msd_vs_DeltaT

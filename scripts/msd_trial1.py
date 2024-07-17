@@ -42,7 +42,7 @@ df = pd.DataFrame([x for x in msd_vs_time_trials])
 msd_ensemble_avg = df.mean()
 # print(msd_ensemble_avg)
 
-msd_ensemble_avg.plot(loglog=True, legend=False)
+msd_ensemble_avg.plot(loglog=False, legend=False)
 # plt.axline((0,0),slope=1)
 # plt.plot([0.1,1],[0.001,0.01])
 plt.xlabel('Time difference')
