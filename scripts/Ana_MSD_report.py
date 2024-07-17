@@ -13,6 +13,6 @@ parser = CSMParser()
 sim = parser.parse_simFile(filename)
 
 msd = sim.compute_time_avg_msd()
-msd.plot(loglog=True)
+msd.plot()
 plt.xlabel('Time difference')
 plt.ylabel('MSD')

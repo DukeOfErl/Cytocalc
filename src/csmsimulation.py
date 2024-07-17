@@ -3,6 +3,7 @@
 # simulation parameters (read from configurations.cym)
 
 import csmframe
+import freud
 import warnings
 import numpy as np
 import pandas as pd
@@ -23,6 +24,12 @@ class CSMSimulation:
         """ Adds a CSMFrame to the simulation
         at the correct time (frame1.time < frame2.time)"""
         insort(self.frames, csmframe, key=lambda x: x.csm.time)
+
+    def get_np_object(self, start_frame='0', end_frame=None):
+        """ Constructs a numpy object from csm frame data
+        of shape (n_frames,n_particles,3) """
+        np_frames = [frame.csm._npobj for frame in self.frames[start_frame:end_frame]]
+        return np.stack(np_frames)
 
     def contraction_rate(self, start_frame=None, end_frame=None, r_sq = 0.9):
         time = []
@@ -57,20 +64,13 @@ class CSMSimulation:
 
         [1] https://en.wikipedia.org/wiki/Mean_squared_displacement#Definition_of_MSD_for_time_lags
         """
-        if end_frame is None:
-            end_frame = len(self.frames)
+        sim_array = self.get_np_object(start_frame,end_frame)
 
-        def _average_keys(list_of_MSDs):
-            """ Averages the value of each key
+        # freud isn't thread_safe, breaks if we multithread elsewhere
+        # so we disable multithreading in freud
+        freud.parallel.NumThreads(1)
+        msd_vs_DeltaT = freud.msd.MSD().compute(sim_array).msd
 
-            Eg: input: [{1:10, 2:15, 3:20},{1:20, 2:5},{1:3}]
-            output: [{1:11, 2:10, 3:20}]
-            """
-            df = pd.DataFrame([x for x in list_of_MSDs])
-            return df.mean()
+        #TODO return timestamps along with MSD
 
-        msd_runs = [] # contains msd_vs_time dicts with different starting time
-        for i in list(range(start_frame,end_frame,compute_every)):
-            msd_runs.append(self.compute_msd(i,end_frame))
-        msd_vs_DeltaT = _average_keys(msd_runs)
         return msd_vs_DeltaT

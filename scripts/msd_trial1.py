@@ -30,7 +30,7 @@ def get_msd(list, dir):
     parser = CSMParser()
     for file in traj_files:
         sim.add_frame(parser.parse_frameFile(filename=file))
-    list.append(sim.compute_time_avg_msd(log_log=False))
+    list.append(sim.compute_time_avg_msd())
 
 if __name__ == '__main__':
     job = [Process(target=get_msd , args=(msd_vs_time_trials, dir))
