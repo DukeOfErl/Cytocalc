@@ -1,0 +1,16 @@
+image: python:latest
+
+before_script:
+  - pip install --break-system-packages -r requirements.txt
+
+stages:
+  - docs
+
+pages:
+  stage: docs
+  script:
+    - python -m sphinx -b html ./docs/source public
+  artifacts:
+    paths:
+      - public
+
