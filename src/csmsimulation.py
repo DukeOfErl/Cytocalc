@@ -32,6 +32,8 @@ class CSMSimulation:
         return np.stack(np_frames)
 
     def contraction_rate(self, start_frame=None, end_frame=None, r_sq = 0.9):
+        """ Obtain the contraction rate (rate of decrease in radius of network)
+        between start_frame and end_frame """
         time = []
         radius = []
         for frame in self.frames[start_frame:end_frame]:
@@ -44,6 +46,9 @@ class CSMSimulation:
         return fit.slope
 
     def compute_msd(self, start_frame=0, end_frame=None):
+        """
+        Compute Mean Squared Displacement (direct) of objects.
+        """
         if end_frame is None:
             end_frame = len(self.frames)
         init_frame = self.frames[start_frame]
