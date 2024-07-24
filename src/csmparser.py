@@ -6,6 +6,8 @@ import os
 import re
 import io
 import warnings
+import sys
+sys.path.append(os.path.join(os.path.dirname(__file__)))
 import csmframe
 from csmsimulation import CSMSimulation
 import pandas as pd
@@ -62,8 +64,9 @@ class CSMParser:
 
         def _get_position(data_match):
             """
-            obtains 2D or 3D position from parsed
-            data string
+            obtains 3D position from parsed
+            data string. If simulation is 2
+            Dimensional, PosZ is set to 0
             """
             position = []
             position.append(match.group('posX'))
