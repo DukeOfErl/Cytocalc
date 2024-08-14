@@ -7,9 +7,8 @@ import re
 import io
 import warnings
 import sys
-sys.path.append(os.path.join(os.path.dirname(__file__)))
-import csmframe
-from csmsimulation import CSMSimulation
+import cytocalc.csmframe
+from cytocalc.csmsimulation import CSMSimulation
 import pandas as pd
 
 class CSMParser:

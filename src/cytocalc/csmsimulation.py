@@ -2,7 +2,7 @@
 # A CSMSimulation is a collection of CSMFrames and the
 # simulation parameters (read from configurations.cym)
 
-import csmframe
+import cytocalc.csmframe
 import freud
 import warnings
 import numpy as np

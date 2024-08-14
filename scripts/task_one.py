@@ -4,16 +4,13 @@
 # Run `../src/task_one ../data/<folder>/ in plots/ directory
 # Ex: ../src/task_one.py data/2022_01_11_16_03_50
 
-import os
 import sys
 import glob
 import matplotlib.pyplot as plt
 from multiprocessing import Process, Manager
 
-# add the module to syspath - hack to enable modularity
-sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
-from csmparser import CSMParser
-from csmparser import CYMParser
+from cytocalc.csmparser import CSMParser
+from cytocalc.csmparser import CYMParser
 
 dir = sys.argv[1] # read foldername
 motors = None
