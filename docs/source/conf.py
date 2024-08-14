@@ -1,10 +1,5 @@
 # If extensions (or modules to document with autodoc) are in another directory,
 # import them from the module
-import sys
-import pathlib
-sys.path.insert(0, pathlib.Path(__file__).parents[2].resolve().as_posix() + "src")
-sys.path.insert(0, pathlib.Path(__file__).parents[2].resolve().as_posix())
-
 # Configuration file for the Sphinx documentation builder.
 #
 # For the full list of built-in configuration values, see the documentation:

@@ -1,7 +1,7 @@
-src
-===
+cytocalc
+=========
 
 .. toctree::
    :maxdepth: 4
 
-   src
+   cytocalc
