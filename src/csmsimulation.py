@@ -45,12 +45,14 @@ class CSMSimulation:
             warnings.warn('R-square value is too low!')
         return fit.slope
 
-    def compute_msd(self, start_frame=0, end_frame=None):
+    def compute_msd(self, start_frame : int = 0, end_frame : int = -1):
         """
         Compute Mean Squared Displacement (direct) of objects.
+
+        :param start_frame: int, frame number for starting MSD calculation, defaults to the first frame
+        :param end_frame: int, frame at which MSD calculation ends, defaults to the last (-1) frame
+        :return: dict, with time difference as key and corresponding MSD as value
         """
-        if end_frame is None:
-            end_frame = len(self.frames)
         init_frame = self.frames[start_frame]
         init_disp = init_frame.csm._npobj
 
@@ -62,20 +64,31 @@ class CSMSimulation:
             msd_vs_time[time] = msd
         return msd_vs_time
 
-    def compute_time_avg_msd(self, start_frame=0, end_frame=None, compute_every=1):
+    def compute_time_avg_msd(self, start_frame : int = 0, end_frame : int = -1):
         """
         Computes a 'time averaged MSD' i.e using all distinct displacements to extract more data.
         See [1] for futher details
 
         [1] https://en.wikipedia.org/wiki/Mean_squared_displacement#Definition_of_MSD_for_time_lags
+
+        :param start_frame: int, frame number for starting MSD calculation, defaults to the first frame
+        :param end_frame: int, frame at which MSD calculation ends, defaults to the last (-1) frame
+        :return: dict, with time difference as key and corresponding MSD as value
         """
+        init_frame = self.frames[start_frame]
+
         sim_array = self.get_np_object(start_frame,end_frame)
 
         # freud isn't thread_safe, breaks if we multithread elsewhere
         # so we disable multithreading in freud
         freud.parallel.NumThreads(1)
-        msd_vs_DeltaT = freud.msd.MSD().compute(sim_array).msd
 
-        #TODO return timestamps along with MSD
+        msd_vs_DeltaT = {}
+        t_avg_msd = freud.msd.MSD().compute(sim_array).msd
+
+        # return timestamps along with MSD
+        for count,frame in enumerate(self.frames[start_frame:end_frame]):
+            time = frame.csm.time - init_frame.csm.time # time diff between start and curr frame
+            msd_vs_DeltaT[time] = t_avg_msd[count]
 
         return msd_vs_DeltaT

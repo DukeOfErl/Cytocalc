@@ -13,6 +13,5 @@ parser = CSMParser()
 sim = parser.parse_simFile(filename)
 
 msd = sim.compute_time_avg_msd()
-# msd.plot()
-# plt.xlabel('Time difference')
-# plt.ylabel('MSD')
+plt.plot(msd.keys(),msd.values())
+plt.show()
