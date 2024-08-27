@@ -1,40 +1,16 @@
 cytocalc package
-=================
+================
 
 Submodules
 ----------
 
-cytocalc.csmparser module
---------------------------
+.. toctree::
+   :maxdepth: 4
 
-.. automodule:: cytocalc.csmparser
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-cytocalc.csmsimulation module
-------------------------------
-
-.. automodule:: cytocalc.csmsimulation
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-cytocalc.csmframe module
--------------------------
-
-.. automodule:: cytocalc.csmframe
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-cytocalc.helper module
------------------------
-
-.. automodule:: cytocalc.helper
-   :members:
-   :undoc-members:
-   :show-inheritance:
+   cytocalc.csmframe
+   cytocalc.csmparser
+   cytocalc.csmsimulation
+   cytocalc.helper
 
 Module contents
 ---------------
@@ -43,3 +19,4 @@ Module contents
    :members:
    :undoc-members:
    :show-inheritance:
+   :private-members:

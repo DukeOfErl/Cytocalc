@@ -10,6 +10,8 @@ stages:
 pages:
   stage: docs
   script:
+    - export APIDOC_PARAMS='--separate --force --private --module-first'
+    - python -m sphinx.ext.apidoc $APIDOC_PARAMS -o docs/source src/cytocalc
     - python -m sphinx -b html ./docs/source public
   artifacts:
     paths:

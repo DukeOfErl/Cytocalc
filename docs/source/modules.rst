@@ -1,5 +1,5 @@
 cytocalc
-=========
+========
 
 .. toctree::
    :maxdepth: 4
