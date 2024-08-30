@@ -28,4 +28,4 @@ Installation
    
    Using the ``-e`` flag automatically updates the package if it has been edited.
 
-#. ``Cytocalc`` has been installed! Now you can :doc:`create scripts</scripts>` and analyze code using ``Cytocalc``
+#. ``Cytocalc`` has been installed! Now you can :doc:`use scripts</scripts>` (or :doc:`create them</creating_scripts>`) and analyze code using ``Cytocalc``

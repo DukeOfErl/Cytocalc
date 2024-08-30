@@ -13,6 +13,7 @@ Contents
 
         installation
         scripts
+        creating_scripts
 
 Reference
 ----------
