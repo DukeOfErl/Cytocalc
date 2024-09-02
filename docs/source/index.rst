@@ -1,15 +1,24 @@
+Welcome to the Cytocalc documentation!
+======================================
 
-Welcome to the Complex System Analysis documentation!
-======================================================
-
-This project aims to develop tools for analyzing simulations run using
-`cytosim <https://gitlab.com/f-nedelec/cytosim>_`.
+This project aims to develop tools for analyzing simulations run using `cytosim <https://gitlab.com/f-nedelec/cytosim>`_.
 
 .. note::
-   This project is under development.
+        This project is under development.
 
 Contents
---------
+---------
 
 .. toctree::
-   modules
+
+        installation
+        scripts
+        creating_scripts
+
+Reference
+----------
+
+.. toctree::
+        :maxdepth: 4
+
+        cytocalc

@@ -6,7 +6,7 @@ import sys
 import matplotlib.pyplot as plt
 
 sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
-from csmparser import CSMParser
+from cytocalc.csmparser import CSMParser
 
 filename = sys.argv[1]
 parser = CSMParser()

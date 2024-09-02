@@ -1,7 +1,6 @@
 #! /usr/bin/env python3
 # Usage: ./script.py ../data/*
 
-import os
 import sys
 import glob
 import numpy as np
@@ -9,11 +8,9 @@ import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 from multiprocessing import Process, Manager
 
-# add the module to syspath - hack to enable modularity
-sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
-from csmparser import CSMParser
-from csmparser import CYMParser
-from csmsimulation import CSMSimulation
+from cytocalc.csmparser import CSMParser
+from cytocalc.csmparser import CYMParser
+from cytocalc.csmsimulation import CSMSimulation
 from helper import theoretical_cont_rate as thr
 
 FRAMES = 7 # number of frames to use for contraction rate calculation
