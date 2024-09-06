@@ -18,11 +18,19 @@ Installation
 
       $ python -m venv .venv
 
-#. Activate the virtual environment, and install the package
+#. Activate the virtual environment
 
    .. code-block:: sh
 
       $ source .venv/bin/activate
+
+   .. note::
+      For other shells like ``csh``, ``fish`` or ``ps1``, use corresponding ``activate.[csh,fish,ps1]`` file. The virtual environment can be deactivated using ``deactive``.
+
+#. Install the packages---this may take a while
+
+   .. code-block:: sh
+
       (.venv) $ pip install -r requirements.txt
       (.venv) $ pip install -e .
    
