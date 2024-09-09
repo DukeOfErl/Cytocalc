@@ -27,10 +27,10 @@ We use the parser to read the report file and generate a cytosim simulation ``CS
         parser = CSMParser()
         sim = parser.parse_simFile(filename)
 
-The ``parse_simFile`` function is used because ``report`` generates a single file containing data
+The :meth:`.parse_simFile` function is used because ``report`` generates a single file containing data
 from every frame.
 
-We can now use the mean squared displacement (MSD) function to compute the MSD of the system.
+We can now use the :meth:`.compute_time_avg_msd` function to compute the MSD of the system.
 
 .. code-block:: py
 
