@@ -1,0 +1,79 @@
+% Adapted from from 10.15252/msb.20177796
+% This takes quite a while to run
+
+set simul contract
+{
+time_step = 0.01
+viscosity = 0.1
+}
+set space cell
+{
+geometry = circle 10
+}
+new space cell
+set fiber filament
+{
+rigidity = 0.05
+segmentation = 0.1
+}
+set hand binder
+{
+binding_rate = 10
+binding_range = 0.01
+unbinding_rate = 0.5
+unbinding_force = inf
+}
+set hand plus_motor
+{
+binding_rate = 10
+binding_range = 0.01
+unbinding_rate = 0.5
+unbinding_force = inf
+activity = move
+max_speed = 0
+stall_force = 6
+}
+set couple crosslinks
+{
+hand1 = binder
+hand2 = binder
+stiffness = 250
+diffusion = 100
+}
+set couple motor
+{
+hand1 = plus_motor
+hand2 = plus_motor
+stiffness = 250
+diffusion = 100
+}
+new 2000 fiber filament
+{
+length = 5
+}
+% let the shape of filaments equilibrate
+% from their Brownian motion:
+run 1000 simul *
+{
+solve = 1
+}
+
+new 2000 couple motor
+new 40000 couple crosslinks
+% equilibrate the binding/unbinding
+% of connectors while filaments are
+% not allowed to move:
+run 1000 simul *
+{
+solve = 0
+}
+% activate the motors:
+change hand plus_motor
+{
+max_speed = 0.5
+}
+% simulate 5000 steps and save 5 frames:
+run 1000 simul *
+{
+nb_frames = 10
+}
