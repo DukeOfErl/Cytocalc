@@ -1,0 +1,28 @@
+set simul system
+{
+    time_step = 0.01
+}
+
+set space cell
+{
+    shape = sphere
+}
+
+new cell
+{
+    radius = 100
+}
+
+set bead particle
+{
+}
+
+new 1000 particle
+{
+    radius = 0.5
+}
+
+run 1000 system
+{
+    nb_frames = 10
+}

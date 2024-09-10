@@ -17,7 +17,7 @@ for file in frameFiles:
     sim.add_frame(parser.parse_frameFile(file))
 
 msd = sim.compute_msd()
-plt.plot(msd.keys(),msd.values(), c='black', lw=1)
+plt.plot(msd.keys(),msd.values(), '--o', c='black', lw=1)
 plt.xlabel('Time difference (s)')
 plt.ylabel(r'MSD ($\mu$m$^2$)')
 plt.title('Mean Squared Displacement (diffusion)')
