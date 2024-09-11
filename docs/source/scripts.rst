@@ -1,4 +1,4 @@
-Using Scripts
+Using Scripts to use the functionalities of ``cytocalc``
 ==============
 
 Scripts provide an interface for using ``cytocalc`` while maintaining a relatively
