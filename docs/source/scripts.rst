@@ -1,10 +1,10 @@
-Using Scripts to use the functionalities of ``cytocalc``
+Using Scripts 
 ==============
 
-Scripts provide an interface for using ``cytocalc`` while maintaining a relatively
+We use scripts to use the functionalities offered by ``cytocalc``. Scripts provide an interface for using ``cytocalc`` while maintaining a relatively
 stable 'core' functions. System specific information (file structure, folder names etc.)
 are handled using the scripts, which hence change more often than code in the ``src``
-folder (eg: for computing network radius) which doesn't have to be modified a lot.
+folder (eg: function for computing network radius) which doesn't have to be modified a lot.
 
 The ``scripts`` directory provides a few pre-made scripts for some common systems.
 These are intended to be used as a starting point for :doc:`creating more complex scripts.
