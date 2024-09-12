@@ -34,6 +34,6 @@ Installation
       (.venv) $ pip install -r requirements.txt
       (.venv) $ pip install -e .
    
-   Using the ``-e`` flag automatically updates the package if it has been edited.
+   Using the ``-e`` flag automatically updates the package if it has been edited, or when adding :doc:`new functionality</extending_cytocalc>`
 
 #. ``Cytocalc`` has been installed! Now you can :doc:`use scripts</scripts>` (or :doc:`create them</creating_scripts>`) and analyze code using ``Cytocalc``

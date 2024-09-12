@@ -14,6 +14,7 @@ Contents
         installation
         scripts
         creating_scripts
+        extending_cytocalc
 
 Reference
 ----------
