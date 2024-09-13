@@ -44,8 +44,7 @@ class CSMParser:
 
     def parse_frame(self,frame_data):
         """ Parses the cytosim trajectory file """
-        data_dict = {} # dictionary to store the dataframe object
-        filament_pos = 0 # point of the filament
+        data_list = [] # list to store the dataframe object
         time = 0
 
         def _generate_data_pattern(*args):
@@ -56,26 +55,10 @@ class CSMParser:
             """
             arg_string = r''
             for arg in args:
-                arg_string += r' +'
+                arg_string += r'\s+'
                 arg_string += r'(?P<' + arg + r'>\S+)'
             arg_string += r'\n'
             return re.compile(arg_string)
-
-        def _get_position(data_match):
-            """
-            obtains 3D position from parsed
-            data string. If simulation is 2
-            Dimensional, PosZ is set to 0
-            """
-            position = []
-            position.append(match.group('posX'))
-            position.append(match.group('posY'))
-            xpos = match.group('posY')
-            if 'posZ' in data_match.groupdict().keys():
-                position.append(match.group('posZ'))
-            else:
-                position.append(0)
-            return position
 
         # define the regex patterns
         data_pattern = None # read from file
@@ -94,22 +77,23 @@ class CSMParser:
                     indexLine = 0
 
                 if line.startswith('% report'):
+                    # the line following this line contains
+                    # the data arguments (posX,posY etc.)
                     indexLine = 1
 
 
             # extract data if match
             elif match := data_pattern.match(line):
-                filament_pos += 1 # position on the filament
-                object_no = match.group('identity')
-                data_dict[(object_no, filament_pos)] = _get_position(match)
+                data_vals = line.split()
+                data_list.append(data_vals)
 
             # parse comments
             elif line.startswith('%   fiber f'):
                 filament_pos = 0
 
         # convert data_dict into a CSMFrame object
-        mux = pd.MultiIndex.from_tuples(data_dict.keys())
-        frame_data = pd.DataFrame(list(data_dict.values()), index=mux)
+        frame_data = pd.DataFrame(data_list)
+        frame_data.columns = data_args
 
         # append csmframe attributes
         frame_data.csm.time = time
