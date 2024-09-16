@@ -55,7 +55,7 @@ class CSMParser:
             """
             arg_string = r''
             for arg in args:
-                arg_string += r'\s+'
+                arg_string += r'\s*'
                 arg_string += r'(?P<' + arg + r'>\S+)'
             arg_string += r'\n'
             return re.compile(arg_string)
@@ -83,9 +83,10 @@ class CSMParser:
 
 
             # extract data if match
-            elif match := data_pattern.match(line):
-                data_vals = line.split()
-                data_list.append(data_vals)
+            elif not line.startswith('%'):
+                if match := data_pattern.match(line):
+                    data_vals = line.split()
+                    data_list.append(data_vals)
 
             # parse comments
             elif line.startswith('%   fiber f'):
