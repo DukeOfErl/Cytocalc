@@ -15,21 +15,27 @@ class CSMFrame:
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)
         self._obj = pandas_obj
-        self._npobj = self._get_pos_nparray(pandas_obj)
+        self._npobj = self._get_pos_nparray()
         self.time = None # time after simulation started
 
     @staticmethod
     def _validate(obj):
         return
 
-    def _get_pos_nparray(self, obj):
+    def _get_pos_nparray(self):
         """
         obtains 3D position frome parsed
         data. If simulation is 2D or 1D
         other dimensions are set to 0
         """
-        # TODO: Handle 2D, 3D etc.
-        return self._obj[['posX','posY','posZ']].to_numpy(dtype=float)
+        obj = self._obj
+        if 'posX' not in obj.columns:
+            return None
+        if 'posY' not in obj.columns:
+            obj['posY'] = 0
+        if 'posZ' not in obj.columns:
+            obj['posZ'] = 0
+        return obj[['posX','posY','posZ']].to_numpy(dtype=float)
 
     def compute_com(self):
         """ returns centre of mass of filaments (uniform mass) """
