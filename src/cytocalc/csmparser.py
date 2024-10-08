@@ -76,11 +76,16 @@ class CSMParser:
                     data_pattern = _generate_data_pattern(*data_args)
                     indexLine = 0
 
+                if indexLine == 2:
+                    indexLine = 1
+
                 if line.startswith('% report'):
                     # the line following this line contains
                     # the data arguments (posX,posY etc.)
                     indexLine = 1
 
+                if line.startswith('% report fiber:position'):
+                    indexLine = 2
 
             # extract data if match
             elif not line.startswith('%'):
