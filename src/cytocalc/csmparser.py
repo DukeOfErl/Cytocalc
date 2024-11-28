@@ -62,6 +62,8 @@ class CSMParser:
 
         # define the regex patterns
         data_pattern = None # read from file
+        has_columns = True
+        data_args = []
         time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
 
         indexLine = 0
@@ -69,7 +71,7 @@ class CSMParser:
             if match := time_pattern.search(line): # obtain frame time
                 time = float(match.group('time'))
 
-            if data_pattern == None:
+            if data_pattern == None and has_columns:
                 if indexLine == 1:
                     data_args = line.split()
                     data_args.remove(r'%')
@@ -84,12 +86,15 @@ class CSMParser:
                     # the data arguments (posX,posY etc.)
                     indexLine = 1
 
-                if line.startswith('% report fiber:position'):
+                if line.startswith(('% report fiber:position', '% report fiber\n')):
                     indexLine = 2
+
+                if line.startswith('% report fiber:distribution'):
+                    has_columns = False
 
             # extract data if match
             elif not line.startswith('%'):
-                if match := data_pattern.match(line):
+                if not line.isspace():
                     data_vals = line.split()
                     data_list.append(data_vals)
 
@@ -99,7 +104,8 @@ class CSMParser:
 
         # convert data_dict into a CSMFrame object
         frame_data = pd.DataFrame(data_list)
-        frame_data.columns = data_args
+        if data_args:
+            frame_data.columns = data_args
 
         # append csmframe attributes
         frame_data.csm.time = time
