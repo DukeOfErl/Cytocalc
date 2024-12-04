@@ -24,12 +24,12 @@ class CSMSimulation:
     def add_frame(self, csmframe):
         """ Adds a CSMFrame to the simulation
         at the correct time (frame1.time < frame2.time)"""
-        insort(self.frames, csmframe, key=lambda x: x.csm.time)
+        insort(self.frames, csmframe, key=lambda x: x.time)
 
     def get_np_object(self, start_frame='0', end_frame=None):
         """ Constructs a numpy object from csm frame data
         of shape (n_frames,n_particles,3) """
-        np_frames = [frame.csm._npobj for frame in self.frames[start_frame:end_frame]]
+        np_frames = [frame._npobj for frame in self.frames[start_frame:end_frame]]
         return np.stack(np_frames)
 
     def contraction_rate(self, start_frame=None, end_frame=None, r_sq = 0.9):
@@ -38,8 +38,8 @@ class CSMSimulation:
         time = []
         radius = []
         for frame in self.frames[start_frame:end_frame]:
-            time.append(frame.csm.time)
-            radius.append(frame.csm.compute_radius())
+            time.append(frame.time)
+            radius.append(frame.compute_radius())
         fit = linregress(time, radius)
         # warn if R^2 value is low
         if (fit.rvalue)**2 <= r_sq:
@@ -55,12 +55,12 @@ class CSMSimulation:
         :return: dict, with time difference as key and corresponding MSD as value
         """
         init_frame = self.frames[start_frame]
-        init_disp = init_frame.csm._npobj
+        init_disp = init_frame._npobj
 
         msd_vs_time = {}
         for frame in self.frames[start_frame+1:end_frame]:
-            time = round(frame.csm.time - init_frame.csm.time,4) # time diff between start and curr frame
-            disp = frame.csm._npobj - init_disp
+            time = round(frame.time - init_frame.time,4) # time diff between start and curr frame
+            disp = frame._npobj - init_disp
             msd = np.mean(np.sum(disp**2, axis=1))
             msd_vs_time[time] = msd
         return msd_vs_time
@@ -99,7 +99,7 @@ class CSMSimulation:
 
         # return timestamps along with MSD
         for count,frame in enumerate(self.frames[start_frame:end_frame]):
-            time = frame.csm.time - init_frame.csm.time # time diff between start and curr frame
+            time = frame.time - init_frame.time # time diff between start and curr frame
             msd_vs_DeltaT[time] = t_avg_msd[count]
 
         return msd_vs_DeltaT
@@ -114,5 +114,5 @@ class CSMSimulation:
         """
         AA_vs_time = {}
         for frame in self.frames[start_frame:end_frame]:
-            AA_vs_time[frame.csm.time] = int(frame.csm._obj['AA'].iloc[0])
+            AA_vs_time[frame.time] = int(frame.data['AA'].iloc[0])
         return AA_vs_time

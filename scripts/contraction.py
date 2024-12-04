@@ -24,7 +24,7 @@ parser = CSMParser()
 # parse and extract radius vs time
 def get_frame_radius(dictionary,file):
     data = parser.parse_frameFile(file)
-    dictionary[data.csm.time] = data.csm.compute_radius()
+    dictionary[data.time] = data.compute_radius()
 
 # spawn processes for each file, multithreaded analysis
 if __name__ == '__main__':

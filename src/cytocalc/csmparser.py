@@ -7,7 +7,7 @@ import re
 import io
 import warnings
 import sys
-import cytocalc.csmframe
+from cytocalc.csmframe import CSMFrame
 from cytocalc.csmsimulation import CSMSimulation
 import pandas as pd
 
@@ -107,9 +107,10 @@ class CSMParser:
         if data_args:
             frame_data.columns = data_args
 
+        frame = CSMFrame(frame_data)
         # append csmframe attributes
-        frame_data.csm.time = time
-        return frame_data
+        frame.time = time
+        return frame
 
 
 class CYMParser:
