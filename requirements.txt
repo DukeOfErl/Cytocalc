@@ -21,6 +21,7 @@ pandas==2.2.2
 pillow==10.4.0
 Pygments==2.18.0
 pyparsing==3.1.2
+pytest==7.4.3
 python-dateutil==2.9.0.post0
 pytz==2024.1
 requests==2.32.3
