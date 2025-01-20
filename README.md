@@ -1,7 +1,7 @@
 # Cytocalc: An Open-Source Analysis Tool for Cytosim Simulations of the Cytoskeleton
 ## Göttingen Univeristy, Renewing Active Matter group, 2024
 
-Cytocalc is an open-source code suite for parsing and analyzing outputs from the Cytosim simulation package (itself developed by François Nédélec, see cytosim.org).
+Cytocalc is an open-source code suite for parsing and analyzing outputs from the Cytosim© simulation package (itself developed by François Nédélec, see cytosim.org).
 Cytocalc can be used for both biological oriented and soft-matter physics oriented research questions. Initial analysis functionality is offered, such as  for the measurement of an actomyosin contraction rate and of viscoelasticity via the complex shear modulus.
 
 The code has been written (and tested to work) on Fedora 39. The following steps in setting up the code should work in most UNIX-based systems. It should also be easy to port this to Windows, but the code has not been tested there.
