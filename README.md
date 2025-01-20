@@ -1,22 +1,22 @@
-# Technical Interview - Göttingen 2024
+# Cytocalc: An Open-Source Analysis Tool for Cytosim Simulations of the Cytoskeleton
+## Göttingen Univeristy, Renewing Active Matter group, 2024
 
-This repository contains the code (and plots) generated as a part of the Technical
-Interview for a Visiting Master's project at the University of Göttingen. The code
-has been written (and tested to work) on Fedora 39. The following steps in setting
-up the code should work in most UNIX-based systems. It should also be easy to port
-this to Windows, but the code has not been tested there.
+Cytocalc is an open-source code suite for parsing and analyzing outputs from the Cytosim simulation package (itself developed by François Nédélec, see cytosim.org).
+Cytocalc can be used for both biological oriented and soft-matter physics oriented research questions. Initial analysis functionality is offered, such as  for the measurement of an actomyosin contraction rate and of viscoelasticity via the complex shear modulus.
+
+The code has been written (and tested to work) on Fedora 39. The following steps in setting up the code should work in most UNIX-based systems. It should also be easy to port this to Windows, but the code has not been tested there.
 
 ### Getting Started
 
-Clone the repository. The git repository does not store the data files, which will
-have to be downloaded separately and stored in `<git repo root>/data/`
-
+#### Clone the repository
 ```
 git clone <link>
-cd exercise_jan2023/
-mkdir data
-tar -xvf <data-tar-file> ./data/
 ```
+#### Install the package
+```
+pip install -e .
+```
+#### Run an example script
 
 To run the task scripts and generate plots in the `plots` directory,
 
@@ -32,14 +32,14 @@ way of using the code is to make scripts which call the functions and then produ
 plots etc. Functions that are re-usable and can be applied broadly must be present
 in the `src` directory.
 
-An example of a simple script has been discussed below
+An example of a simple script is discussed below
 
 ### Writing Scripts
 
-In this section, we write a simple script that calculates the contraction rate for
-a given simulation folder. The script is written in the `scriptlets` directory.
+In this section, we write a simple script that calculates the contraction rate of an actomyosin network for which data is stored in
+a given simulation folder. The entire script can also be found in the `scripts` directory.
 
-To import the code from `src`, it must be installed as a module. Alternatively, we
+To import the code from `src`, it must be installed as a module (as demonstrated above). Alternatively, we
 can also add it to the SYSPATH, as shown below:
 
 ```
@@ -48,7 +48,7 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
 ```
 
-We import the glob module for selecting the `.txt` files in a directory. From the 
+We import the glob module for retrieving the `.txt` files in a directory. From the 
 `src` folder, we import the CSMParser and the CSMSimulation classes.
 
 ```
@@ -57,8 +57,8 @@ from csmparser import CSMParser
 from csmsimulation import CSMSimulation
 ```
 
-Read the first argument of when the python script is called - this would be a dir
-containing a few `report####.txt` corresponding to frames of a simulation.
+Read the first argument provided together with the python script call - this would be a dir
+containing a few `report####.txt` files, each corresponding to frames of the simulation.
 
 ```
 dir = sys.argv[1]
@@ -91,3 +91,6 @@ This will return the contraction rate in Cytosim units (μm/s).
 $ ./contrate.py ../data/2022_01_10_22_17_56/
 -0.07988585749886662
 ```
+
+
+To contact the developers email Yoav G. Pollack at yoavpol@gmail.com
