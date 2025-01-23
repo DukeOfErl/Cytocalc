@@ -30,6 +30,8 @@ class CSMParser:
         Returns a CSMSimulation
         """
         sim = CSMSimulation()
+        if not os.path.isfile(filename):
+            raise FileNotFoundError(f"The file '{filename}' does not exist or is not a file. The function '{sys._getframe().f_code.co_name}' requires a cytosim report (rather than reportF).")
         with open(filename, 'r') as file_object:
             for line in file_object:
                 if line.startswith('% frame'):

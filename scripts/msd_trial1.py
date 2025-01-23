@@ -1,6 +1,6 @@
 #! /usr/bin/env python3
 # Plots MSD vs time for a cytosim simulation of a bead
-# Usage: ./script.py ../<datafolder>/* where datafolder contains TiralXX folders
+# Usage: ./script.py ../<datafolder>/* where datafolder contains TrialXX subfolders
 
 import os
 import sys

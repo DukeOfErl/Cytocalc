@@ -1,0 +1,126 @@
+%{This setup corresponds to an actin cross-linked network emulating
+the work in Kim, Taeyoon, et al. "Computational analysis of viscoelastic properties of crosslinked actin networks." PLoS computational biology 5.7 (2009): e1000439.
+% "Nedlec" parameters refers to parameters taken from steric_fiber_3D.cym on the Cytosim repo 
+%Bulk shear strain implemented 
+
+Yoav G. Pollack April 2024
+}%
+
+set simul system
+{
+    dim=3
+    time_step = 0.01 %for testing
+    viscosity = 1 %(Nedelec. default (1000 times viscosity of water))
+    display = ( point_value=0.02; style=3; rotation = 0.707 0.707 0 0; )
+    steric = 1, 1.69, 0   % enable_flag, K_push, K_pull (Kim et al.)
+
+    flow = 0, 0, 0 % flow_amplitude,flow_freq,z_length %First set amplitude to zero (will not enter even shear code block) for equilibration stage
+}
+
+set space cell
+{
+    shape = strip
+}
+
+new cell
+{
+    length = 2.8,2.8,2.8     %3D (Kim et al.)
+}
+
+
+%from Cytosim repo (steric_fiber_3D.cym)
+set fiber actin_Nedelec
+{
+    rigidity = 0.1
+    steric = 1, 0.0035 % enable_flag, d_0 (repulsive range), d_1 (extra attractive range)
+    segmentation = 0.0028 %2 monomers? (according to one of Nedelec's cym files)
+    confine = inside, 200, cell %where, stiffness?, which space
+    display = ( line=7, 1; color=red, blue; interval=0.074; point_style=0; )
+
+}
+%from Kim et al.
+set fiber actin_Kim
+{
+    rigidity = 0.00106 % Kim et al.
+    steric = 1, 0.007 % enable_flag, d_0 (repulsive range), d_1 (extra attractive range)
+    segmentation = 0.07 %10 monomers?  (according to Kim et al.'s 7nm monomer diameter)
+    confine = inside, 200, cell %where, stiffness?, which space
+    display = ( line=0.1, 1; color=red, blue; interval=0.074; point_style=0; ) %line=diameter
+}
+
+%from Cytosim repo (contract.cym)
+set hand binder
+{
+    
+    binding = 10, 0.02 %rate, range 
+    unbinding = 0, inf %Kim et al. changed to never unbind
+    display = ( width=0.05; color=blue; )
+}
+
+%from Cytosim repo (contract.cym)
+set couple crosslinker
+{
+    hand1 = binder
+    hand2 = binder
+    stiffness = 4.23  %kim et al.
+    diffusion = 10 %Nedelec
+    fast_diffusion = 1  %Nedelec
+}
+
+set bead particle{
+    confine = inside, 200, cell %where, stiffness?, which space
+    % steric = 1,0.0
+    %drag = 20.0        % drag_coefficient per bead:  speed = force / drag. default drag(Stokes law): paDrag = 6 * M_PI * prop->viscosity * paRadius;
+    
+    %display = ( coloring=1; style=7; back_color=dark_gray )
+}
+
+
+%{C=12.1 uM: Actin concentration in Kim et al. (2009). What end number of monomers does this correspond to?
+N_seed = C * V * Avogadro = 113 (according to chatGPT...)
+%}
+%{C=12.1 microM: Actin concentration = 37.474 micro m/micro m^3 : Komal's calculation N_Actin = conc.*V/L = 548.42}
+new 548 actin_Kim
+{
+    length = 1.5 %Kim et al. 
+}
+
+new 10 particle
+{
+    radius = 0.1
+    %sposition = 0.0 0.0 0.0
+}
+
+
+%Run some time steps for equillibriation
+run 500 simul *
+{
+    solve = 1
+}
+
+
+
+%0.01 the end number of actin monomers, assuming 214 monomers in a filament of length 1.5um
+% 0.01*12.1 micro M crosslinkers. = 72.88 crosslinkers/micro m^3
+
+new 1600 crosslinker 
+
+%Run some time steps for equillibriation
+run 200 simul *
+{
+    solve = 1
+}
+
+%{change simul system
+{
+    flow = 0.28, 1, 2.8 % flow_amplitude,flow_freq,z_length
+}
+%}
+
+
+%number of steps small for testing
+run 500 simul *
+{
+    nb_frames = 10 %No. of frames saved to data files. (to change framerate of movie=on use period = )
+    %event = 10, ( new actin { position=(rectangle 1 6); length=0.25; plus_end = grow; minus_end = grow;} )
+}

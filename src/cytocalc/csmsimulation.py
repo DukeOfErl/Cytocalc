@@ -116,3 +116,27 @@ class CSMSimulation:
         for frame in self.frames[start_frame:end_frame]:
             AA_vs_time[frame.time] = int(frame.data['AA'].iloc[0])
         return AA_vs_time
+    
+    def compute_rdf(self, box_size : list, r_max : float = None, r_min : float = 0, bin_num: int = 50, start_frame : int = 0, end_frame : int = -1, frame_step: int = 1):
+        """        
+        Compute Radial Distribution Function (RDF) of objects.
+
+        :param box_size: list, dimensions of the simulation box [Lx, Ly, Lz]
+        :param r_max: float, maximum distance for RDF calculation, Must be smaller than half the smallest box dimension. Defaults to this value.
+        :param r_min: float, minimum distance for RDF calculation, defaults to 0
+        :param bin_num: int, number of bins for RDF histogram, defaults to 50
+        :param start_frame: int, frame number for starting RDF calculation, defaults to the first frame (0)
+        :param end_frame: int, frame number at which RDF calculation ends, defaults to the last frame (-1)
+        :param frame_step: int, step size for frames to be considered in RDF calculation, defaults to 1
+        :return: tuple, (rdf, bin_centers) where rdf is the radial distribution function and bin_centers are the corresponding bin centers
+        """
+        if not r_max:
+            r_max = min(box_size) * 0.5 * 0.9999 # r_max has to be less than half the box size
+        box = freud.box.Box(Lx = box_size[0], Ly = box_size[1], Lz = box_size[2]) # our position data is always in 3D
+        rdf = freud.density.RDF(bins=bin_num, r_max=r_max, r_min=r_min) 
+        for frame in self.frames[start_frame:end_frame:frame_step]:
+            rdf.compute(system=(box, frame._npobj), reset=False)
+        return rdf.rdf, rdf.bin_centers
+
+
+ 
