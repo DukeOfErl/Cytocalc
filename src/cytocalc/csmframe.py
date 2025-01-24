@@ -3,18 +3,15 @@
 import numpy as np
 import pandas as pd
 
-@pd.api.extensions.register_dataframe_accessor("csm")
 class CSMFrame:
     """
-    Extends pandas dataframe (csm namespace)
-    to hold information of cytosim frames
-
-    These attributes and methods can be accessed
-    thus: myData.csm.time or myData.csm.fn()
+    Class representing a single frame of a simulation.
+    The data extracted from a frame file is stored in
+    frame.data as a pandas object.
     """
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)
-        self._obj = pandas_obj
+        self.data = pandas_obj
         self._npobj = self._get_pos_nparray()
         self.time = None # time after simulation started
 
@@ -28,7 +25,7 @@ class CSMFrame:
         data. If simulation is 2D or 1D
         other dimensions are set to 0
         """
-        obj = self._obj
+        obj = self.data
         if 'posX' not in obj.columns:
             return None
         if 'posY' not in obj.columns:
@@ -40,7 +37,6 @@ class CSMFrame:
     def compute_com(self):
         """ returns centre of mass of filaments (uniform mass) """
         return np.mean(self._npobj, axis=0)
-        # return np.array([pd.to_numeric(self._obj[0]).mean(), pd.to_numeric(self._obj[1]).mean()])
 
     def compute_radius(self):
         """ returns a measure of radius of filaments """
