@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import linregress
 from bisect import insort
+from typing import List
 
 class CSMSimulation:
     """
@@ -64,7 +65,10 @@ class CSMSimulation:
             msd_vs_time[time] = msd
         return msd_vs_time
 
-    def compute_time_avg_msd(self, start_frame : int = 0, end_frame : int = -1):
+    def compute_time_avg_msd(self,
+                             start_frame : int = 0,
+                             end_frame : int = -1,
+                             box_size : List[float] = []):
         """
         Computes a 'time averaged MSD' i.e using all distinct displacements to extract more data.
         See [1] for futher details
@@ -73,6 +77,7 @@ class CSMSimulation:
 
         :param start_frame: int, frame number for starting MSD calculation, defaults to the first frame
         :param end_frame: int, frame at which MSD calculation ends, defaults to the last (-1) frame
+        :param box_size: List[float], dimensions of box (assumes periodicty), ignore if non-periodic
         :return: dict, with time difference as key and corresponding MSD as value
         """
         init_frame = self.frames[start_frame]
@@ -84,7 +89,13 @@ class CSMSimulation:
         freud.parallel.NumThreads(1)
 
         msd_vs_DeltaT = {}
-        t_avg_msd = freud.msd.MSD().compute(sim_array).msd
+
+        if not box_size:
+            # no box size specified, assume non-periodic
+            t_avg_msd = freud.msd.MSD().compute(sim_array).msd
+        else:
+            box = freud.Box.from_box(box_size, dimensions=3) # our position data is always in 3D
+            t_avg_msd = freud.msd.MSD(box).compute(sim_array).msd
 
         # return timestamps along with MSD
         for count,frame in enumerate(self.frames[start_frame:end_frame]):

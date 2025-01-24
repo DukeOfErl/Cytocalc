@@ -62,6 +62,8 @@ class CSMParser:
 
         # define the regex patterns
         data_pattern = None # read from file
+        has_headers = True
+        column_headers = []
         time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
 
         indexLine = 0
@@ -69,22 +71,52 @@ class CSMParser:
             if match := time_pattern.search(line): # obtain frame time
                 time = float(match.group('time'))
 
-            if data_pattern == None:
+            if data_pattern == None and has_headers:
+                # We don't know where the indexLine is
+                # so we use some heuristics to decide where it
+                # might be and trigger this line of code after finding it
                 if indexLine == 1:
-                    data_args = line.split()
-                    data_args.remove(r'%')
-                    data_pattern = _generate_data_pattern(*data_args)
+                    column_headers = line.split()
+                    column_headers.remove(r'%')
+                    data_pattern = _generate_data_pattern(*column_headers)
                     indexLine = 0
 
-                if line.startswith('% report'):
-                    # the line following this line contains
-                    # the data arguments (posX,posY etc.)
+                # To-Do: This is very fragile: idea is to trigger a data pattern
+                # search for the line after current line
+                if indexLine == 2:
                     indexLine = 1
 
+                if line.startswith('% report'):
+                    # the line following this line typically contains
+                    # the data arguments (posX,posY etc.)
+                    # trigger data pattern search in the next line
+                    # file structure:
+                    #  09  % report bead:position
+                    #  10  % class   posX   posY   posZ ...
+                    indexLine = 1
 
-            # extract data if match
+                if line.startswith(('% report fiber:position', '% report fiber\n')):
+                    # Some files have an additional comment below the % report line
+                    # handle some of those cases
+                    # trigger data pattern search two lines later
+                    # file structure:
+                    #  09  % report fiber:position
+                    #  10  % some comment
+                    #  11  % class   posX   posY   posZ ...
+                    indexLine = 2
+
+                if line.startswith('% report fiber:distribution'):
+                    # Some report files simply do not have headers
+                    # give up on generating column headers
+                    # file structure
+                    #  09  % report fiber:distribution
+                    #  10  bin     1  2  3  4  5 ...
+                    #  11  count   4  5  3  3  2 ...
+                    has_headers = False
+
+            # extract data if the line is not a comment
             elif not line.startswith('%'):
-                if match := data_pattern.match(line):
+                if not line.isspace():
                     data_vals = line.split()
                     data_list.append(data_vals)
 
@@ -94,7 +126,8 @@ class CSMParser:
 
         # convert data_dict into a CSMFrame object
         frame_data = pd.DataFrame(data_list)
-        frame_data.columns = data_args
+        if column_headers:
+            frame_data.columns = column_headers
 
         # append csmframe attributes
         frame_data.csm.time = time
