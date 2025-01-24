@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cytocalc"
 version = "0.1.0"
-authors = [{ name="Cytocalc Developers" }]
-description = "A package to analyse data from Cytosim"
+authors = [{name = "Yoav G. Pollack", email = "yoav.pollack@phys.uni-goettingen.de"},
+           {name = "Krishna Iyer V S", email = "krishna.iyer@students.iiserpune.ac.in "}]
+description = "A package to analyse data output produced by Cytosim"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.23", "scipy>=1.7"]
