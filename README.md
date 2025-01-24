@@ -8,6 +8,8 @@ The code has been written (and tested to work) on Fedora 39. The following steps
 
 ### Getting Started
 
+The [Cytocalc documentation](https://vadakkeputha.pages.gwdg.de/csmparser) provides detailed instructions on installing and using Cytocalc.
+
 #### Clone the repository
 ```
 git clone <link>
