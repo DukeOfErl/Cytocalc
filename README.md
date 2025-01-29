@@ -4,7 +4,9 @@
 Cytocalc is an open-source code suite for parsing and analyzing outputs from the Cytosim© simulation package (itself developed by François Nédélec, see cytosim.org).
 Cytocalc can be used for both biological oriented and soft-matter physics oriented research questions. Initial analysis functionality is offered, such as  for the measurement of an actomyosin contraction rate and of viscoelasticity via the complex shear modulus.
 
-The code has been written (and tested to work) on Fedora 39. The following steps in setting up the code should work in most UNIX-based systems. It should also be easy to port this to Windows, but the code has not been tested there.
+In addition to analysis functions implemented fully by the Cytocalc deveoplers, Cytocalc also offers some functions from the Freud package (https://github.com/glotzerlab/freud) or functions that call on Freud to then produce higher level functionality.
+
+Operating systems: The code has been written (and tested to work) on Fedora 39. The following steps in setting up the code should work in most UNIX-based systems. It should also be easy to port this to Windows, but the code has not been tested there.
 
 ### Getting Started
 
@@ -96,3 +98,4 @@ $ ./contrate.py ../data/2022_01_10_22_17_56/
 
 
 To contact the developers email Yoav G. Pollack at yoavpol@gmail.com
+We acknowledge support by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – Project-ID 449750155 – RTG 2756, project A3
