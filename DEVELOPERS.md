@@ -1,0 +1,130 @@
+# Developer's Guide
+
+Welcome to the project! This guide will help you set up your development environment and provide guidelines for contributing to the project.
+
+
+## Development Environment
+
+### Prerequisites
+see pyproject.toml and requirements.txt (requirements.txt will be verified as part of install process)
+
+### Getting Started
+
+The [Cytocalc documentation](https://vadakkeputha.pages.gwdg.de/csmparser) provides detailed instructions on installing and using Cytocalc.
+
+## Code architecture
+The following figure provides an overview of the code architecture for the project. It illustrates the main packages and modules, their relationships, and how they interact with each other. 
+![Code Architecture](/docs/diagrams/packages_cytocalc.png)
+
+The following figure provides an overview of the classes and data structures used in the project. It shows the relationships between different classes, their attributes, and methods. 
+![Classes and Data structures](/docs/diagrams/classes_cytocalc.png)
+
+The above UML diagrams are automatically generalted by Pylint's pyreverse:
+```bash
+pyreverse -o png -p cytocalc ./src/cytocalc/ 
+```
+
+## Development Workflow
+
+### Branch Naming Convention
+- Feature branches: `feature/descriptive-name`
+- Bug fixes: `fix/issue-description`
+- Documentation: `docs/what-changed`
+- Release branches: `release/version-number`
+
+### Code Standards and Style
+This project follows PEP 8 style guidelines. We use the following tools to maintain code quality:
+- Use meaningful variable and function names.
+- Write docstrings for all functions and classes.
+- Black for code formatting
+- isort for import sorting
+<!-- to be considered later:
+- flake8 for style guide enforcement
+- mypy for static type checking
+-->
+
+Run the following commands before committing:
+```bash
+black .
+isort .
+```
+<!-- to be considered later:
+flake8 .
+mypy .
+-->
+
+### Testing
+We use pytest for our test suite. Tests are located in the `tests/` directory.
+
+To run tests:
+```bash
+pytest
+```
+
+For test coverage:
+```bash
+pytest --cov=src tests/
+```
+
+<!-- to be considered later:
+### Pre-commit Hooks
+We use pre-commit hooks to ensure code quality. Install them:
+```bash
+pre-commit install
+```
+-->
+
+
+### Making Changes
+1. Switch to 'dev' branch or an offshooting branch 
+2. Create a new branch for your changes
+3. Make your changes
+4. Write or update tests as needed
+5. Run the full test suite
+6. Commit your changes using conventional commit messages:
+   ```
+   feat: add new feature
+   fix: resolve bug
+   docs: update documentation
+   test: add tests
+   refactor: improve code structure
+   ```
+6. Push your branch
+7. If branch work done, create a Merge Request (see below)
+
+## Merge Request Process
+
+1. Update documentation for any new features or changes
+2. Ensure all tests pass and code quality checks succeed
+3. Add a description of your changes to CHANGELOG.md
+4. Open a Merge Request to 'dev' branch (or to offshooting branch) and request review from at least one team member
+5. Address any review comments
+6. Ask another member (with member priviliges) to Merge 
+
+<!-- to be considered later:
+
+## Release Process
+
+1. Update version number in `setup.py`
+2. Update CHANGELOG.md with release notes
+3. Create a release branch: `release/x.y.z`
+4. Create and push a tag:
+   ```bash
+   git tag -a vx.y.z -m "Release version x.y.z"
+   git push origin vx.y.z
+   ```
+-->
+
+## Documentation
+- Keep docstrings up to date using Google-style format
+- Update README.md for user-facing changes
+- Update API documentation for public interfaces
+
+
+## Getting Help
+- Check existing issues and pull requests
+- Create a new issue for bugs or feature requests
+- Contact project maintainers through appropriate channels
+
+## License
+Ensure all new code complies with the project's license terms.
