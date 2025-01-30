@@ -88,6 +88,9 @@ $ ./contrate.py ../data/2022_01_10_22_17_56/
 -0.07988585749886662
 ```
 
+## For Developers
+
+Check out the [Developers guide](DEVELOPERS.md)
 
 To contact the developers email Yoav G. Pollack at yoavpol@gmail.com
 We acknowledge support by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – Project-ID 449750155 – RTG 2756, project A3

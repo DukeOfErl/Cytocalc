@@ -22,13 +22,14 @@ The following figure provides an overview of the classes and data structures use
 
 ![Classes and Data structures](/docs/diagrams/classes_cytocalc.png)
 
-![The CSMSimulation structure](/docs/diagrams/CSMSimulation_architecture.png)
-
 
 The above UML diagrams are automatically generalted by Pylint's pyreverse:
 ```bash
 pyreverse -o png -p cytocalc ./src/cytocalc/ 
 ```
+
+![The CSMSimulation structure](/docs/diagrams/CSMSimulation_architecture.png)
+
 
 ### Parsing cytosim report files
 - The CSMFrame class is used either to conduct a measurement on a single frame, or can be called by CSMSimulation to construct a time series of frames. An object of the CSMFrame class contains a pandas dataframe 'data' holding the data from a single cytosim saved frame, and an added attribute 'time'.
