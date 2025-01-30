@@ -8,7 +8,7 @@ In addition to analysis functions implemented fully by the Cytocalc deveoplers, 
 
 
 <div style="text-align: center;">
-  <img src="/docs/plots/MSD_and_G_vs_w.png" alt="Example measurement of MSD and Complex shear modulus in a cross-linked actin network" />
+  <img src="/docs/figures/MSD_and_G_vs_w.png" alt="Example measurement of MSD and Complex shear modulus in a cross-linked actin network" />
   <p><em>Figure 1: Example Cytocalc measurement of Mean Square Displacement vs time and Complex shear modulus (G' storage and G'' loss moduli) in a cross-linked actin network simulated in Cytosim</em></p>
 </div>
 
