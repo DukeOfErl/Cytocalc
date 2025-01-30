@@ -1,0 +1,13 @@
+graph LR
+    subgraph Main Workflow
+        A[Switch to 'dev' branch]
+        A --> C[Create new feature branch]
+        C --> D[Make code changes]
+        D --> E[Write/update and run tests]
+        E --> F[Commit changes]
+        F --> G[Push branch to remote:
+         tests + docs run automatic]
+        G --> H[Create Merge Request]
+        
+        G -->|Continue development| D
+    end
