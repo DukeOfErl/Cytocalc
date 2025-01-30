@@ -22,6 +22,9 @@ The following figure provides an overview of the classes and data structures use
 
 ![Classes and Data structures](/docs/diagrams/classes_cytocalc.png)
 
+![The CSMSimulation structure](/docs/diagrams/CSMSimulation_architecture.png)
+
+
 The above UML diagrams are automatically generalted by Pylint's pyreverse:
 ```bash
 pyreverse -o png -p cytocalc ./src/cytocalc/ 
