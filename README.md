@@ -12,14 +12,6 @@ Operating systems: The code has been written (and tested to work) on Fedora 39. 
 
 The [Cytocalc documentation](https://vadakkeputha.pages.gwdg.de/csmparser) provides detailed instructions on installing and using Cytocalc.
 
-#### Clone the repository
-```
-git clone <link>
-```
-#### Install the package
-```
-pip install -e .
-```
 #### Run an example script
 
 To run the task scripts and generate plots in the `plots` directory,

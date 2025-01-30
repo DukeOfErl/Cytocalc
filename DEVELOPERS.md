@@ -13,16 +13,27 @@ see pyproject.toml and requirements.txt (requirements.txt will be verified as pa
 The [Cytocalc documentation](https://vadakkeputha.pages.gwdg.de/csmparser) provides detailed instructions on installing and using Cytocalc.
 
 ## Code architecture
+
 The following figure provides an overview of the code architecture for the project. It illustrates the main packages and modules, their relationships, and how they interact with each other. 
+
 ![Code Architecture](/docs/diagrams/packages_cytocalc.png)
 
 The following figure provides an overview of the classes and data structures used in the project. It shows the relationships between different classes, their attributes, and methods. 
+
 ![Classes and Data structures](/docs/diagrams/classes_cytocalc.png)
 
 The above UML diagrams are automatically generalted by Pylint's pyreverse:
 ```bash
 pyreverse -o png -p cytocalc ./src/cytocalc/ 
 ```
+
+### Parsing cytosim report files
+- The CSMFrame class is used either to conduct a measurement on a single frame, or can be called by CSMSimulation to construct a time series of frames. An object of the CSMFrame class contains a pandas dataframe 'data' holding the data from a single cytosim saved frame, and an added attribute 'time'.
+
+
+- The CSMSimulation class is used to conduct a measurement on a time series of frames. An object of CSMSimulation class has an attribute 'frames' which is a list whose elements are supposed to contain objects of CSMFrame class. It also has a params attribute.  
+
+Cytocalc can parse both the cytosim single file 'report' of a full simulation and the multiple file 'reportF' which produces a file per saved cytosim frame.
 
 ## Development Workflow
 
