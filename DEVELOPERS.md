@@ -37,6 +37,9 @@ Cytocalc can parse both the cytosim single file 'report' of a full simulation an
 
 ## Development Workflow
 
+![Git workflow and CI](/docs/diagrams/git_workflow.png)
+
+
 ### Branch Naming Convention
 - Feature branches: `feature/descriptive-name`
 - Bug fixes: `fix/issue-description`
@@ -111,6 +114,9 @@ pre-commit install
 4. Open a Merge Request to 'dev' branch (or to offshooting branch) and request review from at least one team member
 5. Address any review comments
 6. Ask another member (with member priviliges) to Merge 
+
+![Git workflow and CI](/docs/diagrams/git-branch-strategy.png)
+
 
 <!-- to be considered later:
 
