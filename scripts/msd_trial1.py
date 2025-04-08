@@ -10,11 +10,9 @@ import numpy as np
 from multiprocessing import Process, Manager
 import pandas as pd
 
-# add the module to syspath - hack to enable modularity
-sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
-from csmparser import CSMParser
-from csmparser import CYMParser
-from csmsimulation import CSMSimulation
+from cytocalc.csmparser import CSMParser
+from cytocalc.csmparser import CYMParser
+from cytocalc.csmsimulation import CSMSimulation
 
 dirs = sys.argv[1:] # read foldernames
 

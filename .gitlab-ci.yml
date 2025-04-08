@@ -1,0 +1,19 @@
+image: python:3.10.14
+
+before_script:
+  - pip install --break-system-packages -r requirements.txt
+  - pip install .
+
+stages:
+  - docs
+
+pages:
+  stage: docs
+  script:
+    - export APIDOC_PARAMS='--separate --force --private --module-first'
+    - python -m sphinx.ext.apidoc $APIDOC_PARAMS -o docs/source src/cytocalc
+    - python -m sphinx -b html ./docs/source public
+  artifacts:
+    paths:
+      - public
+

@@ -10,9 +10,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from multiprocessing import Process, Manager
 
-# add the module to syspath - hack to enable modularity
-sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
-from csmparser import CYMParser
+from cytocalc.csmparser import CYMParser
 from helper import theoretical_cont_rate as thr
 
 dir = sys.argv[1] # read foldername

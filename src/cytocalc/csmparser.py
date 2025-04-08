@@ -6,8 +6,9 @@ import os
 import re
 import io
 import warnings
-import csmframe
-from csmsimulation import CSMSimulation
+import sys
+from cytocalc.csmframe import CSMFrame
+from cytocalc.csmsimulation import CSMSimulation
 import pandas as pd
 
 class CSMParser:
@@ -43,8 +44,7 @@ class CSMParser:
 
     def parse_frame(self,frame_data):
         """ Parses the cytosim trajectory file """
-        data_dict = {} # dictionary to store the dataframe object
-        filament_pos = 0 # point of the filament
+        data_list = [] # list to store the dataframe object
         time = 0
 
         def _generate_data_pattern(*args):
@@ -55,28 +55,15 @@ class CSMParser:
             """
             arg_string = r''
             for arg in args:
-                arg_string += r' +'
+                arg_string += r'\s*'
                 arg_string += r'(?P<' + arg + r'>\S+)'
             arg_string += r'\n'
             return re.compile(arg_string)
 
-        def _get_position(data_match):
-            """
-            obtains 2D or 3D position from parsed
-            data string
-            """
-            position = []
-            position.append(match.group('posX'))
-            position.append(match.group('posY'))
-            xpos = match.group('posY')
-            if 'posZ' in data_match.groupdict().keys():
-                position.append(match.group('posZ'))
-            else:
-                position.append(0)
-            return position
-
         # define the regex patterns
         data_pattern = None # read from file
+        has_headers = True
+        column_headers = []
         time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
 
         indexLine = 0
@@ -84,34 +71,68 @@ class CSMParser:
             if match := time_pattern.search(line): # obtain frame time
                 time = float(match.group('time'))
 
-            if data_pattern == None:
+            if data_pattern == None and has_headers:
+                # We don't know where the indexLine is
+                # so we use some heuristics to decide where it
+                # might be and trigger this line of code after finding it
                 if indexLine == 1:
-                    data_args = line.split()
-                    data_args.remove(r'%')
-                    data_pattern = _generate_data_pattern(*data_args)
+                    column_headers = line.split()
+                    column_headers.remove(r'%')
+                    data_pattern = _generate_data_pattern(*column_headers)
                     indexLine = 0
 
-                if line.startswith('% report'):
+                # To-Do: This is very fragile: idea is to trigger a data pattern
+                # search for the line after current line
+                if indexLine == 2:
                     indexLine = 1
 
+                if line.startswith('% report'):
+                    # the line following this line typically contains
+                    # the data arguments (posX,posY etc.)
+                    # trigger data pattern search in the next line
+                    # file structure:
+                    #  09  % report bead:position
+                    #  10  % class   posX   posY   posZ ...
+                    indexLine = 1
 
-            # extract data if match
-            elif match := data_pattern.match(line):
-                filament_pos += 1 # position on the filament
-                object_no = match.group('identity')
-                data_dict[(object_no, filament_pos)] = _get_position(match)
+                if line.startswith(('% report fiber:position', '% report fiber\n')):
+                    # Some files have an additional comment below the % report line
+                    # handle some of those cases
+                    # trigger data pattern search two lines later
+                    # file structure:
+                    #  09  % report fiber:position
+                    #  10  % some comment
+                    #  11  % class   posX   posY   posZ ...
+                    indexLine = 2
+
+                if line.startswith('% report fiber:distribution'):
+                    # Some report files simply do not have headers
+                    # give up on generating column headers
+                    # file structure
+                    #  09  % report fiber:distribution
+                    #  10  bin     1  2  3  4  5 ...
+                    #  11  count   4  5  3  3  2 ...
+                    has_headers = False
+
+            # extract data if the line is not a comment
+            elif not line.startswith('%'):
+                if not line.isspace():
+                    data_vals = line.split()
+                    data_list.append(data_vals)
 
             # parse comments
             elif line.startswith('%   fiber f'):
                 filament_pos = 0
 
         # convert data_dict into a CSMFrame object
-        mux = pd.MultiIndex.from_tuples(data_dict.keys())
-        frame_data = pd.DataFrame(list(data_dict.values()), index=mux)
+        frame_data = pd.DataFrame(data_list)
+        if column_headers:
+            frame_data.columns = column_headers
 
+        frame = CSMFrame(frame_data)
         # append csmframe attributes
-        frame_data.csm.time = time
-        return frame_data
+        frame.time = time
+        return frame
 
 
 class CYMParser:

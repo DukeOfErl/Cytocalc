@@ -4,16 +4,13 @@
 # Run `../src/task_one ../data/<folder>/ in plots/ directory
 # Ex: ../src/task_one.py data/2022_01_11_16_03_50
 
-import os
 import sys
 import glob
 import matplotlib.pyplot as plt
 from multiprocessing import Process, Manager
 
-# add the module to syspath - hack to enable modularity
-sys.path.append(os.path.join(os.path.dirname(__file__),"../src"))
-from csmparser import CSMParser
-from csmparser import CYMParser
+from cytocalc.csmparser import CSMParser
+from cytocalc.csmparser import CYMParser
 
 dir = sys.argv[1] # read foldername
 motors = None
@@ -31,7 +28,7 @@ r_vs_t = Manager().dict()
 # parse and extract radius vs time
 def get_frame_radius(dictionary,file):
     data = CSMParser.parsetxt(file)
-    dictionary[data.csm.time] = data.csm.compute_radius()
+    dictionary[data.time] = data.compute_radius()
 
 spawn processes for each file, multithreaded analysis
 if __name__ == '__main__':
