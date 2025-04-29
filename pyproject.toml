@@ -4,7 +4,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cytocalc"
 version = "0.1.0"
-authors = [{name = "Yoav G. Pollack", email = "yoav.pollack@phys.uni-goettingen.de"},
+authors = [{name = "Yoav G. Pollack", email = "yoavpol@gmail.com"},
+	   {name = "Yoav G. Pollack", email = "yoav.pollack@phys.uni-goettingen.de"},
            {name = "Krishna Iyer V S", email = "krishna.iyer@students.iiserpune.ac.in "}]
 description = "A package to analyse data output produced by Cytosim"
 readme = "README.md"
