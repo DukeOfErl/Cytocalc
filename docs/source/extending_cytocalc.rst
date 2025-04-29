@@ -8,11 +8,13 @@ This guide will help you set up your development environment and provide guideli
 Development Environment
 -----------------------
 
-### Prerequisites
+Prerequisites
+~~~~~~~~~~~~~
 
 See ``pyproject.toml`` and ``requirements.txt`` (``requirements.txt`` will be verified as part of install process)
 
-### Getting Started
+Getting Started
+~~~~~~~~~~~~~~~
 
 The `Cytocalc documentation <https://vadakkeputha.pages.gwdg.de/csmparser>`_ provides detailed instructions on installing and using Cytocalc.
 
@@ -41,8 +43,8 @@ The following figure provides an overview of the classes and data structures use
 .. image:: /docs/diagrams/CSMSimulation_architecture.png
    :alt: The CSMSimulation structure
 
-### Class context for parsing cytosim report files
-
+Class context for parsing cytosim report files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 - The ``CSMFrame`` class is used either to conduct a measurement on a single frame, or can be called by ``CSMSimulation`` to construct a time series of frames. An object of the ``CSMFrame`` class contains a pandas dataframe ``data`` holding the data from a single cytosim saved frame, and an added attribute ``time``.
 
 - The ``CSMSimulation`` class is used to conduct a measurement on a time series of frames. An object of ``CSMSimulation`` class has an attribute ``frames`` which is a list whose elements are supposed to contain objects of ``CSMFrame`` class. It also has a ``params`` attribute.
@@ -64,15 +66,16 @@ Development Workflow
 .. image:: /docs/diagrams/git_workflow.png
    :alt: Git workflow and CI
 
-### Branch Naming Convention
+Branch Naming Convention
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Feature branches: ``feature/descriptive-name``
 - Bug fixes: ``fix/issue-description``
 - Documentation: ``docs/what-changed``
 - Release branches: ``release/version-number``
 
-### Code Standards and Style
-
+Code Standards and Style
+~~~~~~~~~~~~~~~~~~~~~~~~
 This project follows PEP 8 style guidelines. We use the following tools to maintain code quality:
 
 - Use meaningful variable and function names.
@@ -87,7 +90,8 @@ Run the following commands before committing:
    black .
    isort .
 
-### Testing
+Testing
+~~~~~~~
 
 We use ``pytest`` for our test suite. Tests are located in the ``tests/`` directory.
 
@@ -103,15 +107,14 @@ For test coverage:
 
    pytest --cov=src tests/
 
-### Making Changes
-
-1. Switch to ``dev`` branch or an offshooting branch 
-2. Create a new branch for your changes
-3. Make your changes
-4. Write or update tests as needed
-5. Run the full test suite
-6. Commit your changes using conventional commit messages:
-
+Making Changes
+~~~~~~~~~~~~~~
+#. Switch to ``dev`` branch or an offshooting branch 
+#. Create a new branch for your changes
+#. Make your changes
+#. Write or update tests as needed
+#. Run the full test suite
+#. Commit your changes using conventional commit messages:
    .. code-block:: text
 
       feat: add new feature
@@ -120,18 +123,18 @@ For test coverage:
       test: add tests
       refactor: improve code structure
 
-7. Push your branch
-8. If branch work done, create a Merge Request (see below)
+#. Push your branch
+#. If branch work done, create a Merge Request (see below)
 
 Merge Request Process
 ---------------------
 
-1. Update documentation for any new features or changes
-2. Ensure all tests pass and code quality checks succeed
-3. Add a description of your changes to ``CHANGELOG.md``
-4. Open a Merge Request to ``dev`` branch (or to offshooting branch) and request review from at least one team member
-5. Address any review comments
-6. Ask another member (with member privileges) to Merge
+#. Update documentation for any new features or changes
+#. Ensure all tests pass and code quality checks succeed
+#. Add a description of your changes to ``CHANGELOG.md``
+#. Open a Merge Request to ``dev`` branch (or to offshooting branch) and request review from at least one team member
+#. Address any review comments
+#. Ask another member (with member privileges) to Merge
 
 .. image:: /docs/diagrams/git-branch-strategy.png
    :alt: Git workflow and CI
