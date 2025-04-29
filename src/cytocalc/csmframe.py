@@ -3,17 +3,19 @@
 import numpy as np
 import pandas as pd
 
+
 class CSMFrame:
     """
     Class representing a single frame of a simulation.
     The data extracted from a frame file is stored in
     frame.data as a pandas object.
     """
+
     def __init__(self, pandas_obj, **kwargs):
         self._validate(pandas_obj)
         self.data = pandas_obj
         self._npobj = self._get_pos_nparray()
-        self.time = None # time after simulation started
+        self.time = None  # time after simulation started
 
     @staticmethod
     def _validate(obj):
@@ -26,22 +28,22 @@ class CSMFrame:
         other dimensions are set to 0
         """
         obj = self.data
-        if 'posX' not in obj.columns:
+        if "posX" not in obj.columns:
             return None
-        if 'posY' not in obj.columns:
-            obj['posY'] = 0
-        if 'posZ' not in obj.columns:
-            obj['posZ'] = 0
-        return obj[['posX','posY','posZ']].to_numpy(dtype=float)
+        if "posY" not in obj.columns:
+            obj["posY"] = 0
+        if "posZ" not in obj.columns:
+            obj["posZ"] = 0
+        return obj[["posX", "posY", "posZ"]].to_numpy(dtype=float)
 
     def compute_com(self):
-        """ returns centre of mass of filaments (uniform mass) """
+        """returns centre of mass of filaments (uniform mass)"""
         return np.mean(self._npobj, axis=0)
 
     def compute_radius(self):
-        """ returns a measure of radius of filaments """
+        """returns a measure of radius of filaments"""
         # get position vectors of all points
         radial_vectors = self._npobj - self.compute_com()
         radial_dist = np.linalg.norm(radial_vectors, axis=1)
-        radius = np.sqrt(2*np.mean(radial_dist**2))
+        radius = np.sqrt(2 * np.mean(radial_dist**2))
         return radius

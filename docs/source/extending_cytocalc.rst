@@ -131,7 +131,7 @@ Merge Request Process
 
 #. Update documentation for any new features or changes
 #. Ensure all tests pass and code quality checks succeed
-#. Add a description of your changes to ``CHANGELOG.md``
+#. Add a description of your changes to ``ChangeLog.txt``
 #. Open a Merge Request to ``dev`` branch (or to offshooting branch) and request review from at least one team member
 #. Address any review comments
 #. Ask another member (with member privileges) to Merge

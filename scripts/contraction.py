@@ -12,22 +12,24 @@ from multiprocessing import Process, Manager
 from cytocalc.csmparser import CSMParser
 from cytocalc.csmparser import CYMParser
 
-dir = sys.argv[1] # read foldername
+dir = sys.argv[1]  # read foldername
 
-traj_files = glob.glob(dir+'/*.txt') # get the trajectory files
+traj_files = glob.glob(dir + "/*.txt")  # get the trajectory files
 
 # create a shared memory dict
 r_vs_t = Manager().dict()
 
 parser = CSMParser()
 
+
 # parse and extract radius vs time
-def get_frame_radius(dictionary,file):
+def get_frame_radius(dictionary, file):
     data = parser.parse_frameFile(file)
     dictionary[data.time] = data.compute_radius()
 
+
 # spawn processes for each file, multithreaded analysis
-if __name__ == '__main__':
+if __name__ == "__main__":
     job = [Process(target=get_frame_radius, args=(r_vs_t, file)) for file in traj_files]
     _ = [p.start() for p in job]
     _ = [p.join() for p in job]
@@ -35,9 +37,9 @@ if __name__ == '__main__':
 # sort the dict
 r_vs_t = dict(sorted(r_vs_t.items()))
 
-plt.plot(r_vs_t.keys(), r_vs_t.values(), '--o', color='black', linewidth=1)
-plt.xlabel('Time (s)')
-plt.ylabel(r'Radius ($\mu$m)')
-plt.title('Network Size')
+plt.plot(r_vs_t.keys(), r_vs_t.values(), "--o", color="black", linewidth=1)
+plt.xlabel("Time (s)")
+plt.ylabel(r"Radius ($\mu$m)")
+plt.title("Network Size")
 
-plt.savefig('contraction_rate.png')
+plt.savefig("contraction_rate.png")

@@ -13,29 +13,41 @@ from multiprocessing import Process, Manager
 from cytocalc.csmparser import CYMParser
 from helper import theoretical_cont_rate as thr
 
-dir = sys.argv[1] # read foldername
-config_file = dir+'/configuration.cym'
+dir = sys.argv[1]  # read foldername
+config_file = dir + "/configuration.cym"
 sim_params = CYMParser.parse_config(config_file)
-motors = np.linspace(0,10000, 100)
+motors = np.linspace(0, 10000, 100)
 
-min = -1 # scaling factor for each curve is different, use a min to rescale
+min = -1  # scaling factor for each curve is different, use a min to rescale
+
+
 # bake in all functions other than motor_count:
-def thr_motors(m_count,buckle_thresh):
-    c_count = 50000 - 5*m_count # number of crosslinkers
-    return thr(m_count,c_count,sim_params,buckle_thresh,1)
+def thr_motors(m_count, buckle_thresh):
+    c_count = 50000 - 5 * m_count  # number of crosslinkers
+    return thr(m_count, c_count, sim_params, buckle_thresh, 1)
 
-get_cont_rate = np.vectorize(thr_motors, excluded=['buckle_thresh'])
+
+get_cont_rate = np.vectorize(thr_motors, excluded=["buckle_thresh"])
 # contraction rate for actual data (used in paper)
-cont_rate_actual = -1*get_cont_rate(motors, 11)
-cont_rate_actual = min/(cont_rate_actual.min())*cont_rate_actual # scale to -1
+cont_rate_actual = -1 * get_cont_rate(motors, 11)
+cont_rate_actual = min / (cont_rate_actual.min()) * cont_rate_actual  # scale to -1
 # contraction rate for new data (used in tasks)
-cont_rate_new = -1*get_cont_rate(motors, 3)
-cont_rate_new = min/(cont_rate_new.min())*cont_rate_new
+cont_rate_new = -1 * get_cont_rate(motors, 3)
+cont_rate_new = min / (cont_rate_new.min()) * cont_rate_new
 
-plt.plot(motors,cont_rate_new, label = 'Buckle Threshold = 3', color='black', linewidth=1)
-plt.plot(motors,cont_rate_actual, '-.', label = 'Buckle Threshold = 11', color='black', linewidth=1)
-plt.ylabel('Contraction Rate (scaled)')
-plt.xlabel('Number of Motors')
-plt.title('Theoretical Contraction Rate vs Motor Count')
+plt.plot(
+    motors, cont_rate_new, label="Buckle Threshold = 3", color="black", linewidth=1
+)
+plt.plot(
+    motors,
+    cont_rate_actual,
+    "-.",
+    label="Buckle Threshold = 11",
+    color="black",
+    linewidth=1,
+)
+plt.ylabel("Contraction Rate (scaled)")
+plt.xlabel("Number of Motors")
+plt.title("Theoretical Contraction Rate vs Motor Count")
 plt.legend()
-plt.savefig('theoretical_cont_rate.png')
+plt.savefig("theoretical_cont_rate.png")
