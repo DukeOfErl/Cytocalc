@@ -1,6 +1,7 @@
 # Developer's Guide
 
-Welcome to the project! This guide will help you set up your development environment and provide guidelines for contributing to the project.
+Welcome to the project! 
+This guide will help you set up your development environment and provide guidelines for contributing to the project.
 
 
 ## Development Environment
@@ -14,6 +15,9 @@ The [Cytocalc documentation](https://vadakkeputha.pages.gwdg.de/csmparser) provi
 
 ## Code architecture
 
+Cytocalc provides :class:`.CSMSimulation` and :class:`.CSMFrame` objects.
+A :class:`.CSMSimulation` contains a list of :class:`.CSMFrame` objects, which can be accessed using the ``frames`` attribute.
+
 The following figure provides an overview of the code architecture for the project. It illustrates the main packages and modules, their relationships, and how they interact with each other. 
 
 ![Code Architecture](/docs/diagrams/packages_cytocalc.png)
@@ -23,7 +27,7 @@ The following figure provides an overview of the classes and data structures use
 ![Classes and Data structures](/docs/diagrams/classes_cytocalc.png)
 
 
-The above UML diagrams are automatically generalted by Pylint's pyreverse:
+(The above UML diagrams are automatically generalted by Pylint's pyreverse)
 ```bash
 pyreverse -o png -p cytocalc ./src/cytocalc/ 
 ```
@@ -31,13 +35,22 @@ pyreverse -o png -p cytocalc ./src/cytocalc/
 ![The CSMSimulation structure](/docs/diagrams/CSMSimulation_architecture.png)
 
 
-### Parsing cytosim report files
+
+### Class context for parsing cytosim report files
 - The CSMFrame class is used either to conduct a measurement on a single frame, or can be called by CSMSimulation to construct a time series of frames. An object of the CSMFrame class contains a pandas dataframe 'data' holding the data from a single cytosim saved frame, and an added attribute 'time'.
 
 
 - The CSMSimulation class is used to conduct a measurement on a time series of frames. An object of CSMSimulation class has an attribute 'frames' which is a list whose elements are supposed to contain objects of CSMFrame class. It also has a params attribute.  
 
 Cytocalc can parse both the cytosim single file 'report' of a full simulation and the multiple file 'reportF' which produces a file per saved cytosim frame.
+
+When implementing new functionality:
+#. Check if the function is meaningful for a frame or the entire simulation:
+   - Radius of the Network (:meth:`.compute_radius`) is a method of :class:`.CSMFrame`.
+   - Rate of Contraction (:meth:`.contraction_rate`) is a method of :class:`.CSMSimulation`.
+#. Functions like :func:`.theoretical_cont_rate` which do not directly use Cytosim data 
+   can be placed in ``helper.py``.
+#. The data in a :class:`.CSMFrame` is accessible as either a Pandas dataframe(``pandas_obj``) or a Numpy array (``np_obj``).
 
 ## Development Workflow
 
@@ -140,6 +153,9 @@ pre-commit install
 - Keep docstrings up to date using Google-style format
 - Update README.md for user-facing changes
 - Update API documentation for public interfaces
+- Cytocalc uses `Sphinx <www.sphinx-doc.org>`_ to automatically generate code documentation.
+   Hence, we strongly suggest using `docstrings <https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html#google-vs-numpy>`_.
+
 
 
 ## Getting Help
