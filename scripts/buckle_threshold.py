@@ -3,15 +3,16 @@
 # generates a graph with the theoretical prediction for
 # two buckle threshold values - 10 and 4.5 (10 - paper, 4.5 - predicted)
 
+import glob
 import os
 import sys
-import glob
-import numpy as np
+from multiprocessing import Manager, Process
+
 import matplotlib.pyplot as plt
-from multiprocessing import Process, Manager
+import numpy as np
+from helper import theoretical_cont_rate as thr
 
 from cytocalc.csmparser import CYMParser
-from helper import theoretical_cont_rate as thr
 
 dir = sys.argv[1]  # read foldername
 config_file = dir + "/configuration.cym"

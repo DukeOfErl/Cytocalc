@@ -2,14 +2,16 @@
 # Contains classes CSMParser (for parsing trajectory file: report####.txt)
 # and CYMParser (for parsing simulation parameters: configurations.cym)
 
+import io
 import os
 import re
-import io
-import warnings
 import sys
+import warnings
+
+import pandas as pd
+
 from cytocalc.csmframe import CSMFrame
 from cytocalc.csmsimulation import CSMSimulation
-import pandas as pd
 
 
 class CSMParser:

@@ -2,14 +2,16 @@
 # A CSMSimulation is a collection of CSMFrames and the
 # simulation parameters (read from configurations.cym)
 
-import cytocalc.csmframe
-import freud
 import warnings
+from bisect import insort
+from typing import List
+
+import freud
 import numpy as np
 import pandas as pd
 from scipy.stats import linregress
-from bisect import insort
-from typing import List
+
+import cytocalc.csmframe
 
 
 class CSMSimulation:

@@ -1,8 +1,10 @@
 #! /usr/bin/env python3
 
 import sys
-from cytocalc.csmparser import CSMParser
+
 import matplotlib.pyplot as plt
+
+from cytocalc.csmparser import CSMParser
 
 data_filename = sys.argv[1]
 parser = CSMParser()

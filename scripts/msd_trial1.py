@@ -2,16 +2,16 @@
 # Plots MSD vs time for a cytosim simulation of a bead
 # Usage: ./script.py ../<datafolder>/* where datafolder contains TiralXX folders
 
+import glob
 import os
 import sys
-import glob
+from multiprocessing import Manager, Process
+
 import matplotlib.pyplot as plt
 import numpy as np
-from multiprocessing import Process, Manager
 import pandas as pd
 
-from cytocalc.csmparser import CSMParser
-from cytocalc.csmparser import CYMParser
+from cytocalc.csmparser import CSMParser, CYMParser
 from cytocalc.csmsimulation import CSMSimulation
 
 dirs = sys.argv[1:]  # read foldernames

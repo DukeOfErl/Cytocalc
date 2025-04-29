@@ -3,7 +3,9 @@
 
 import os
 import sys
+
 import matplotlib.pyplot as plt
+
 from cytocalc.csmparser import CSMParser
 
 filename = sys.argv[1]

@@ -1,9 +1,11 @@
 #! /usr/bin/env python3
 # Usage: ./script.py <directory-containing-report####.txt-files>
 
-import sys
 import glob
+import sys
+
 import matplotlib.pyplot as plt
+
 from cytocalc.csmparser import CSMParser
 from cytocalc.csmsimulation import CSMSimulation
 

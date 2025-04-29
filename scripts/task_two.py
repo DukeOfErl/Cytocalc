@@ -1,17 +1,17 @@
 #! /usr/bin/env python3
 # Usage: ./script.py ../data/*
 
-import sys
 import glob
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.optimize import curve_fit
-from multiprocessing import Process, Manager
+import sys
+from multiprocessing import Manager, Process
 
-from cytocalc.csmparser import CSMParser
-from cytocalc.csmparser import CYMParser
-from cytocalc.csmsimulation import CSMSimulation
+import matplotlib.pyplot as plt
+import numpy as np
 from helper import theoretical_cont_rate as thr
+from scipy.optimize import curve_fit
+
+from cytocalc.csmparser import CSMParser, CYMParser
+from cytocalc.csmsimulation import CSMSimulation
 
 FRAMES = 7  # number of frames to use for contraction rate calculation
 BUCKLE = 3  # buckle threshold

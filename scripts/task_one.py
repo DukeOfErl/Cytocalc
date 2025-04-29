@@ -4,13 +4,13 @@
 # Run `../src/task_one ../data/<folder>/ in plots/ directory
 # Ex: ../src/task_one.py data/2022_01_11_16_03_50
 
-import sys
 import glob
-import matplotlib.pyplot as plt
-from multiprocessing import Process, Manager
+import sys
+from multiprocessing import Manager, Process
 
-from cytocalc.csmparser import CSMParser
-from cytocalc.csmparser import CYMParser
+import matplotlib.pyplot as plt
+
+from cytocalc.csmparser import CSMParser, CYMParser
 
 dir = sys.argv[1]  # read foldername
 motors = None
