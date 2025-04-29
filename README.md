@@ -19,7 +19,7 @@ Operating systems: The code has been written (and tested to work) on Fedora 39. 
 
 ### For Developers
 
-Check out the [Developers guide](DEVELOPERS.md)
+Check out the Developers guide in the [Cytocalc documentation](https://vadakkeputha.pages.gwdg.de/csmparser)
 
 To contact the developers email Yoav G. Pollack at yoavpol@gmail.com
 
