@@ -116,3 +116,53 @@ class CSMSimulation:
         for frame in self.frames[start_frame:end_frame]:
             AA_vs_time[frame.time] = int(frame.data['AA'].iloc[0])
         return AA_vs_time
+    
+    def count_asters_thresh(self, dx_thresh : float = 0.05, dy_thresh : float = 0.05, end_type : str = 'plus'):
+        """
+        Counts Asters depending on distance between end-points of fibers
+
+        :param dx_thresh: float, distance threshold for x-direction
+        :param dy_thresh: float, distance threshold for y-direction
+        :param end_type: str, 'plus' for plus-end, 'minus' for minus-end, 'both' for both
+        :return: list of (time, aster_count)
+        """
+        result = []
+
+        for frame in self.frames:
+            df = frame.data.copy()
+            time = frame.time
+
+            if end_type == 'plus':
+                ends = df[['posPX', 'posPY']].dropna().values
+            elif end_type == 'minus':
+                ends = df[['posMX', 'posMY']].dropna().values
+            elif end_type == 'both':
+                ends = np.concatenate([
+                    df[['posPX', 'posPY']].dropna().values,
+                    df[['posMX', 'posMY']].dropna().values
+                ])
+            else:
+                raise ValueError(f"Invalid end_type: {end_type}")
+
+            used = np.full(len(ends), False)
+            count = 0
+
+            for i in range(len(ends)):
+                if used[i]:
+                    continue
+                cluster = [i]
+                for j in range(i + 1, len(ends)):
+                    if used[j]:
+                        continue
+                    dx = abs(ends[i][0] - ends[j][0])
+                    dy = abs(ends[i][1] - ends[j][1])
+                    if dx < dx_thresh and dy < dy_thresh:
+                        cluster.append(j)
+                if len(cluster) > 1:
+                    count += 1
+                    for idx in cluster:
+                        used[idx] = True
+
+            result.append((time, count))
+
+        return result
