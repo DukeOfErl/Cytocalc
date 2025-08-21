@@ -1,0 +1,19 @@
+classDiagram
+    class CSMSimulation {
+        frames[]
+    }
+    class CSMFrame {
+        data : Pandas DataFrame 
+        +--------------+
+        |_|x|y|z|...|
+        |0|.|. |.|...|
+        |1|.|. |.|...|
+        |2|.|. |.|...|
+        |:|...........|
+        +--------------+
+        time : float
+    }
+    CSMSimulation --> CSMFrame : CSMFrame[0]
+    CSMSimulation --> CSMFrame : CSMFrame[1]
+    CSMSimulation --> CSMFrame : CSMFrame[2]
+    

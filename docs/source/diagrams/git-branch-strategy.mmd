@@ -1,0 +1,30 @@
+gitGraph
+    commit
+    commit
+    branch dev
+    checkout dev
+    commit
+    branch feature1
+    checkout feature1
+        commit
+    
+    checkout dev
+    commit
+    branch bug-fix1
+    checkout bug-fix1
+        commit
+        commit
+        checkout feature1
+        commit 
+        checkout dev
+        merge feature1
+        
+        commit
+        checkout dev
+        merge bug-fix1
+        commit
+        branch feature2
+        checkout feature2
+        commit
+    checkout main
+    merge dev 
