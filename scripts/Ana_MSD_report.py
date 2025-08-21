@@ -6,7 +6,7 @@ import sys
 import matplotlib.pyplot as plt
 from cytocalc.csmparser import CSMParser
 
-filename = sys.argv[1]
+filename = "/scratch/ypollac1/Dropbox/MPIDS - git projects/2024Cytocalc/test/testfiles/reportFiles/bead1.txt"
 parser = CSMParser()
 sim = parser.parse_simFile(filename)
 

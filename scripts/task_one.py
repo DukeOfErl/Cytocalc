@@ -30,7 +30,7 @@ def get_frame_radius(dictionary,file):
     data = CSMParser.parsetxt(file)
     dictionary[data.time] = data.compute_radius()
 
-spawn processes for each file, multithreaded analysis
+# spawn processes for each file, multithreaded analysis
 if __name__ == '__main__':
     job = [Process(target=get_frame_radius, args=(r_vs_t, file)) for file in traj_files]
     _ = [p.start() for p in job]
