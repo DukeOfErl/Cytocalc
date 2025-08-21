@@ -118,6 +118,17 @@ class CSMParser:
             elif not line.startswith('%'):
                 if not line.isspace():
                     data_vals = line.split()
+                    # Convert potential numbers in data_vals to appropriate types
+                    for i, val in enumerate(data_vals):
+                        try:
+                            # Try integer conversion first
+                            if '.' not in val:
+                                data_vals[i] = int(val)
+                            else:
+                                data_vals[i] = float(val)
+                        except ValueError:
+                            # Keep as string if conversion fails
+                            pass
                     data_list.append(data_vals)
 
             # parse comments
