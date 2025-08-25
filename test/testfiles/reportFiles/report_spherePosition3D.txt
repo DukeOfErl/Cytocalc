@@ -1,0 +1,88 @@
+
+% frame   0
+% time 0.0000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -0.4069    0.4863    1.0553    1.8038   -3.9277    0.2620
+         1         2    0.6672   -2.4996    0.5757    3.9186   -6.2943    0.7451
+% end
+
+% frame   1
+% time 0.5000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1146    2.7523    1.7463    1.0919   -1.6589    0.9264
+         1         2    1.0608   -3.2727   -0.1550    4.3002   -7.0782    0.0005
+% end
+
+% frame   2
+% time 1.0000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1026    2.7486    1.7522    1.1156   -1.6575    0.9360
+         1         2    1.0562   -3.2749   -0.1597    4.3340   -7.0472    0.0011
+% end
+
+% frame   3
+% time 1.5000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1214    2.7572    1.7315    1.0932   -1.6493    0.9074
+         1         2    1.0646   -3.2687   -0.1281    4.3260   -7.0546    0.0441
+% end
+
+% frame   4
+% time 2.0000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1119    2.7480    1.7504    1.1068   -1.6557    0.9233
+         1         2    1.0690   -3.2688   -0.1551    4.3425   -7.0437    0.0312
+% end
+
+% frame   5
+% time 2.5000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1009    2.7360    1.7737    1.1114   -1.6681    0.9310
+         1         2    1.0697   -3.2674   -0.1796    4.3255   -7.0575    0.0084
+% end
+
+% frame   6
+% time 3.0000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1149    2.7233    1.7902    1.1299   -1.6649    0.9509
+         1         2    1.0770   -3.2624   -0.1998    4.3627   -7.0257    0.0045
+% end
+
+% frame   7
+% time 3.5000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1304    2.7104    1.7937    1.1158   -1.6778    0.9578
+         1         2    1.0852   -3.2590   -0.2005    4.3810   -7.0130    0.0118
+% end
+
+% frame   8
+% time 4.0000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1238    2.6998    1.8204    1.1089   -1.6928    0.9720
+         1         2    1.0945   -3.2565   -0.2402    4.3941   -7.0056   -0.0026
+% end
+
+% frame   9
+% time 4.5000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1230    2.6810    1.8439    1.0946   -1.7185    0.9915
+         1         2    1.0929   -3.2517   -0.2653    4.4035   -6.9910   -0.0247
+% end
+
+% frame   10
+% time 5.0000
+% report sphere:position
+%    class  identity   point0X   point0Y   point0Z   point1X   point1Y   point1Z
+         1         1   -1.1181    2.6676    1.8639    1.1139   -1.7228    1.0025
+         1         2    1.0752   -3.2584   -0.2916    4.3832   -6.9988   -0.0348
+% end
