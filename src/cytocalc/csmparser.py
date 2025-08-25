@@ -49,6 +49,7 @@ class CSMParser:
 
         def _generate_data_pattern(*args):
             """
+            Deprecated
             generates a compiled regex to parse data
             such that match.group(arg) returns the value
             of the corresponding arg
@@ -62,6 +63,7 @@ class CSMParser:
 
         # define the regex patterns
         data_pattern = None # read from file
+        report_keyword = None
         has_headers = True
         column_headers = []
         time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
@@ -72,6 +74,7 @@ class CSMParser:
                 time = float(match.group('time'))
 
             if data_pattern == None and has_headers:
+                # Deprecated
                 # We don't know where the indexLine is
                 # so we use some heuristics to decide where it
                 # might be and trigger this line of code after finding it
@@ -87,6 +90,7 @@ class CSMParser:
                     indexLine = 1
 
                 if line.startswith('% report'):
+                    report_keyword = line.strip()[2]
                     # the line following this line typically contains
                     # the data arguments (posX,posY etc.)
                     # trigger data pattern search in the next line
@@ -95,7 +99,7 @@ class CSMParser:
                     #  10  % class   posX   posY   posZ ...
                     indexLine = 1
 
-                if line.startswith(('% report fiber:position', '% report fiber\n')):
+                if report_keyword in ['fiber','fiber:position']:
                     # Some files have an additional comment below the % report line
                     # handle some of those cases
                     # trigger data pattern search two lines later
@@ -105,7 +109,7 @@ class CSMParser:
                     #  11  % class   posX   posY   posZ ...
                     indexLine = 2
 
-                if line.startswith('% report fiber:distribution'):
+                if report_keyword in ['fiber:distribution']:
                     # Some report files simply do not have headers
                     # give up on generating column headers
                     # file structure
@@ -122,7 +126,7 @@ class CSMParser:
                     for i, val in enumerate(data_vals):
                         try:
                             # Try integer conversion first
-                            if '.' not in val:
+                            if ('.' not in val) and ('e' not in val) and ('E' not in val):
                                 data_vals[i] = int(val)
                             else:
                                 data_vals[i] = float(val)
@@ -135,10 +139,16 @@ class CSMParser:
             elif line.startswith('%   fiber f'):
                 filament_pos = 0
 
+        if report_keyword is None:
+            warnings.warn("Could not find report keyword in frame data. The file may be malformed.", UserWarning)
+        if len(data_list) == 0:
+            warnings.warn("No data found in frame. The file may be empty or malformed.", UserWarning)
+        
         # convert data_dict into a CSMFrame object
         frame_data = pd.DataFrame(data_list)
-        if column_headers:
+        if column_headers and len(frame_data.columns) == len(column_headers):
             frame_data.columns = column_headers
+            
 
         frame = CSMFrame(frame_data)
         # append csmframe attributes
@@ -148,6 +158,7 @@ class CSMParser:
 
 class CYMParser:
     """
+    Deprecated
     A Class for parsin the configuration file (configuration.cym)
     Returns a dictionary that can be used in a CSMSimulation
     """
