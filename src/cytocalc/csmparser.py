@@ -68,6 +68,10 @@ class CSMParser:
         column_headers = []
         time_pattern = re.compile(r'% time\s+(?P<time>\d+.\d+e?\d+)')
 
+        report_typeII  = {'fiber', 'fiber:confine_force', 'fiber:position'}
+        report_typeIII = {'fiber:distribution'}
+        report_unsupported = {'fiber:speckle', 'bead:singles'}
+
         indexLine = 0
         for line in frame_data:
             if match := time_pattern.search(line): # obtain frame time
@@ -102,7 +106,7 @@ class CSMParser:
                     #  10  % class   posX   posY   posZ ...
                     indexLine = 1
 
-                if report_keyword in ['fiber','fiber:position']:
+                if report_keyword in report_typeII:
                     # Some files have an additional comment below the % report line
                     # handle some of those cases
                     # trigger data pattern search two lines later
@@ -112,7 +116,7 @@ class CSMParser:
                     #  11  % class   posX   posY   posZ ...
                     indexLine = 2
 
-                if report_keyword in ['fiber:distribution']:
+                if report_keyword in report_typeIII:
                     # Some report files simply do not have headers
                     # give up on generating column headers
                     # file structure
@@ -120,6 +124,9 @@ class CSMParser:
                     #  10  bin     1  2  3  4  5 ...
                     #  11  count   4  5  3  3  2 ...
                     has_headers = False
+
+                if report_keyword in report_unsupported:
+                    raise NotImplementedError(f"Report type {report_keyword} is not supported yet.")
 
             # extract data if the line is not a comment
             elif not line.startswith('%'):
