@@ -66,14 +66,14 @@ class CSMParser:
         report_keyword = None
         has_headers = True
         column_headers = []
-        time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
+        time_pattern = re.compile(r'% time\s+(?P<time>\d+.\d+e?\d+)')
 
         indexLine = 0
         for line in frame_data:
             if match := time_pattern.search(line): # obtain frame time
                 time = float(match.group('time'))
 
-            if data_pattern == None and has_headers:
+            if data_pattern is None and has_headers:
                 # Deprecated
                 # We don't know where the indexLine is
                 # so we use some heuristics to decide where it
@@ -82,15 +82,18 @@ class CSMParser:
                     column_headers = line.split()
                     column_headers.remove(r'%')
                     data_pattern = _generate_data_pattern(*column_headers)
+                    print(f"Generated data pattern: {data_pattern}")
                     indexLine = 0
 
                 # To-Do: This is very fragile: idea is to trigger a data pattern
                 # search for the line after current line
                 if indexLine == 2:
+                    # skip this line entirely
                     indexLine = 1
+                    continue
 
                 if line.startswith('% report'):
-                    report_keyword = line.strip()[2]
+                    report_keyword = line.split()[2]
                     # the line following this line typically contains
                     # the data arguments (posX,posY etc.)
                     # trigger data pattern search in the next line
@@ -134,10 +137,6 @@ class CSMParser:
                             # Keep as string if conversion fails
                             pass
                     data_list.append(data_vals)
-
-            # parse comments
-            elif line.startswith('%   fiber f'):
-                filament_pos = 0
 
         if report_keyword is None:
             warnings.warn("Could not find report keyword in frame data. The file may be malformed.", UserWarning)

@@ -56,6 +56,7 @@ class TestCSMParser(unittest.TestCase):
         # Sample 3D data
         self.sample_3d_data = """% time 10.5000
 % report fiber:position
+% some comment line
 %    class  identity      posX      posY      posZ
          2        10    1.0000    2.0000    0.5000
          2        11    2.0000    3.0000    1.0000
@@ -64,6 +65,7 @@ class TestCSMParser(unittest.TestCase):
         # Sample fiber data with different structure
         self.sample_fiber_data = """% time 25.0000
 % report fiber:position
+% some comment line
 %    class  identity      posX      posY      posZ
          2         5    0.5000    1.5000    0.2500
          2         6    1.5000    2.5000    0.7500
