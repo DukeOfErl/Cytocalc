@@ -42,7 +42,7 @@ def msd_to_g_star(times: npt.NDArray[float],
 def _msd_to_g_star_evans(times: npt.NDArray[float],
                          msd: npt.NDArray[float],
                          radius: float,
-                         viscosity: float = 0,
+                         viscosity: float = 1,
                          **kwargs) -> (npt.NDArray[float], npt.NDArray[complex]):
 
     """
@@ -50,7 +50,77 @@ def _msd_to_g_star_evans(times: npt.NDArray[float],
     """
     omegas = []
     g_star = []
-    raise NotImplementedError("Evans Method: To be Implemented")
+
+    msd = msd[np.where(times > 0)]
+    times = times[times > 0]
+
+    def interpolate(times_array, msd_array, subdiv=20):
+        """
+        Interpolate values of MSD between two timepoints
+        such that there are $subdiv extra points between
+        them. Interp is linear.
+        """
+        new_arr_len = times_array.size * (subdiv + 1) - subdiv
+        new_times = np.linspace(times_array[0], times_array[-1], num=new_arr_len)
+        new_msd = np.interp(new_times, times_array, msd_array)
+        return new_times, new_msd
+
+    def elongate(times_array, msd_array, threshold=40, steps=400):
+        """
+        Elongate the array based on the final slope of the MSD
+        """
+        slope = (msd_array[-1] - msd_array[-1 - threshold]) / (times_array[-1] - times_array[-1 - threshold])
+        del_t = times_array[-1] - times_array[-2]
+
+        extended_times = np.linspace(times_array[-1] + del_t, times_array[-1] + steps * del_t, steps)
+        extended_msd = np.linspace(msd_array[-1] + slope * del_t, msd_array[-1] + steps * slope * del_t, steps)
+        return np.concatenate((times_array, extended_times)), np.concatenate((msd_array, extended_msd))
+
+    def init_value_interp(times_array, msd_array):
+        """
+        Add a point at 0 by extrapolating
+        from first two data points
+        """
+        init_time = times_array[0]
+        init_slope = (msd_array[1] - msd_array[0]) / (times_array[1] - times_array[0])
+        new_times = np.concatenate(([0], times_array))
+        new_msd = np.concatenate(([msd_array[0] - init_slope * init_time], msd_array))
+        return new_times, new_msd
+
+    new_times, new_msd = init_value_interp(*interpolate(*elongate(times, msd)))
+    omegas = 1/times
+    kT = 0.0042  # pN.um
+    J = (np.pi * radius / kT) * new_msd  # in units
+
+    def construct_slope_array(times_array, J_array):
+        A = np.zeros(J_array.size + 1)
+        for k in list(range(1, J_array.size)):
+            A[k] = (J_array[k] - J_array[k - 1]) / (times_array[k] - times_array[k - 1])
+        A[-1] = A[-2]
+        return A
+
+    def get_GstarMSD(times, Jave):
+        NT = len(times) # times is from 0 to Tmax
+        threshold = 1
+        eta = np.mean([(times[i] - times[i-1]) / (Jave[i] - Jave[i-1]) for i in range(NT-threshold, NT)])
+
+        t = times[1:]
+
+        J0 = Jave[0]
+        J = Jave[1:]
+
+        def den(w):
+            return 1j * w * J0 + (1 - np.exp(-1j * w * t[0])) * (J[0] - J0) / t[0] + np.exp(-1j * w * t[-1]) / eta + sum([(J[k] - J[k-1]) / (t[k] - t[k-1]) * (np.exp(-1j * w * t[k-1]) - np.exp(-1j * w * t[k])) for k in range(1, NT - 1)])
+
+        def Gstar(w):
+            return 1j * w / den(w)
+
+        for omega in omegas:
+            G_star = Gstar(omega)
+            g_star.append(G_star)
+        return np.array(g_star)
+
+    g_star = get_GstarMSD(new_times, J)
     return omegas, g_star
 
 
