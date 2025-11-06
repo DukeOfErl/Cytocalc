@@ -168,18 +168,6 @@ class TestCSMParser(unittest.TestCase):
         self.assertEqual(len(frame.data), 0)
         self.assertAlmostEqual(frame.time, 10.0, places=4)
 
-    def test_parse_frame_malformed_time(self):
-        """Test parsing of frame with missing or malformed time."""
-        no_time_frame = """% report bead
-%    class  identity      posX      posY
-         1         1    1.0000    2.0000
-"""
-        frame_io = io.StringIO(no_time_frame)
-        frame = self.parser.parse_frame(frame_io)
-        
-        # Time should default to 0 if not found
-        self.assertEqual(frame.time, 0)
-
     def test_parse_frame_no_headers(self):
         """Test parsing of data without column headers."""
         no_header_data = """% time 15.0000

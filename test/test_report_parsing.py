@@ -59,3 +59,23 @@ def test_fiberAge3D():
     assert len(frame1.data) == 2
     assert len(frame1.data.columns) == 7
     assert isclose(frame1.data['avg_age'].iloc[0], 0.0)
+
+def test_fiberBendingEnergy3D():
+    parser = CSMParser()
+    sim = parser.parse_simFile(data_dir + 'report_fiberBendingEnergy3D.txt')
+    assert len(sim.frames) == 6
+    frame6 = sim.frames[5]
+    assert isclose(frame6.time,5.00)
+    assert len(frame6.data) == 2
+    assert len(frame6.data.columns) == 5
+    assert isclose(frame6.data['sum'].iloc[1], 0.0405)
+
+def test_fiberConfineForce3D():
+    parser = CSMParser()
+    sim = parser.parse_simFile(data_dir + 'report_fiberConfineForce3D.txt')
+    assert len(sim.frames) == 6
+    frame2 = sim.frames[1]
+    assert isclose(frame2.time,1.00)
+    assert len(frame2.data) == 22
+    assert len(frame2.data.columns) == 7
+    assert isclose(frame2.data['forceZ'].iloc[0], 0.0)
