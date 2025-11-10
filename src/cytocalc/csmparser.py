@@ -49,6 +49,7 @@ class CSMParser:
 
         def _generate_data_pattern(*args):
             """
+            Deprecated
             generates a compiled regex to parse data
             such that match.group(arg) returns the value
             of the corresponding arg
@@ -62,16 +63,22 @@ class CSMParser:
 
         # define the regex patterns
         data_pattern = None # read from file
+        report_keyword = None
         has_headers = True
         column_headers = []
-        time_pattern = re.compile(r'% time (?P<time>\d+\.\d+)')
+        time_pattern = re.compile(r'% time\s+(?P<time>\d+.\d+e?\d+)')
+
+        report_typeII  = {'fiber', 'fiber:confine_force', 'fiber:position'}
+        report_typeIII = {'fiber:distribution'}
+        report_unsupported = {'fiber:speckle', 'bead:singles'}
 
         indexLine = 0
         for line in frame_data:
             if match := time_pattern.search(line): # obtain frame time
                 time = float(match.group('time'))
 
-            if data_pattern == None and has_headers:
+            if data_pattern is None and has_headers:
+                # Deprecated
                 # We don't know where the indexLine is
                 # so we use some heuristics to decide where it
                 # might be and trigger this line of code after finding it
@@ -79,14 +86,18 @@ class CSMParser:
                     column_headers = line.split()
                     column_headers.remove(r'%')
                     data_pattern = _generate_data_pattern(*column_headers)
+                    print(f"Generated data pattern: {data_pattern}")
                     indexLine = 0
 
                 # To-Do: This is very fragile: idea is to trigger a data pattern
                 # search for the line after current line
                 if indexLine == 2:
+                    # skip this line entirely
                     indexLine = 1
+                    continue
 
                 if line.startswith('% report'):
+                    report_keyword = line.split()[2]
                     # the line following this line typically contains
                     # the data arguments (posX,posY etc.)
                     # trigger data pattern search in the next line
@@ -95,7 +106,7 @@ class CSMParser:
                     #  10  % class   posX   posY   posZ ...
                     indexLine = 1
 
-                if line.startswith(('% report fiber:position', '% report fiber\n')):
+                if report_keyword in report_typeII:
                     # Some files have an additional comment below the % report line
                     # handle some of those cases
                     # trigger data pattern search two lines later
@@ -105,7 +116,7 @@ class CSMParser:
                     #  11  % class   posX   posY   posZ ...
                     indexLine = 2
 
-                if line.startswith('% report fiber:distribution'):
+                if report_keyword in report_typeIII:
                     # Some report files simply do not have headers
                     # give up on generating column headers
                     # file structure
@@ -114,20 +125,36 @@ class CSMParser:
                     #  11  count   4  5  3  3  2 ...
                     has_headers = False
 
+                if report_keyword in report_unsupported:
+                    raise NotImplementedError(f"Report type {report_keyword} is not supported yet.")
+
             # extract data if the line is not a comment
             elif not line.startswith('%'):
                 if not line.isspace():
                     data_vals = line.split()
+                    # Convert potential numbers in data_vals to appropriate types
+                    for i, val in enumerate(data_vals):
+                        try:
+                            # Try integer conversion first
+                            if ('.' not in val) and ('e' not in val) and ('E' not in val):
+                                data_vals[i] = int(val)
+                            else:
+                                data_vals[i] = float(val)
+                        except ValueError:
+                            # Keep as string if conversion fails
+                            pass
                     data_list.append(data_vals)
 
-            # parse comments
-            elif line.startswith('%   fiber f'):
-                filament_pos = 0
-
+        if report_keyword is None:
+            warnings.warn("Could not find report keyword in frame data. The file may be malformed.", UserWarning)
+        if len(data_list) == 0:
+            warnings.warn("No data found in frame. The file may be empty or malformed.", UserWarning)
+        
         # convert data_dict into a CSMFrame object
         frame_data = pd.DataFrame(data_list)
-        if column_headers:
+        if column_headers and len(frame_data.columns) == len(column_headers):
             frame_data.columns = column_headers
+            
 
         frame = CSMFrame(frame_data)
         # append csmframe attributes
@@ -137,6 +164,7 @@ class CSMParser:
 
 class CYMParser:
     """
+    Deprecated
     A Class for parsin the configuration file (configuration.cym)
     Returns a dictionary that can be used in a CSMSimulation
     """

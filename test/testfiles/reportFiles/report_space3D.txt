@@ -1,0 +1,88 @@
+
+% frame   0
+% time 2.5000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   1
+% time 3.0000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   2
+% time 3.5000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   3
+% time 4.0000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   4
+% time 4.5000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   5
+% time 5.0000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   6
+% time 5.5000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   7
+% time 6.0000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   8
+% time 6.5000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   9
+% time 7.0000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end
+
+% frame   10
+% time 7.5000
+% report space
+%    class  identity
+      cell         1    sphere
+   capsule         2   capsule
+% end

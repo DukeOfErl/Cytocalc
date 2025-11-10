@@ -1,0 +1,88 @@
+
+% frame   0
+% time 0.0000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.7332    0.0458   -0.7838         0         0
+         1         2    0.5601   -0.9454    1.0514         0         0
+% end
+
+% frame   1
+% time 0.5000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.6468    0.0090   -0.8050         0         0
+         1         2    0.5838   -0.8724    1.0035         0         0
+% end
+
+% frame   2
+% time 1.0000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.5528   -0.0928   -0.9267         0         0
+         1         2    0.6349   -0.8302    1.0337         0         0
+% end
+
+% frame   3
+% time 1.5000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.5559   -0.0587   -0.9513         0         0
+         1         2    0.3908   -0.7475    0.9630         0         0
+% end
+
+% frame   4
+% time 2.0000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.5437    0.0275   -0.9598         0         0
+         1         2    0.3543   -0.7293    1.0008         0         0
+% end
+
+% frame   5
+% time 2.5000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.5221   -0.0223   -0.9272         0         0
+         1         2    0.4198   -0.6456    1.1058         0         0
+% end
+
+% frame   6
+% time 3.0000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.5816   -0.0947   -0.8875         0         0
+         1         2    0.4070   -0.6929    0.9418         0         0
+% end
+
+% frame   7
+% time 3.5000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.7269    0.0206   -0.9960         0         0
+         1         2    0.3822   -0.6278    0.9601         0         0
+% end
+
+% frame   8
+% time 4.0000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.7485   -0.0293   -0.8943         0         0
+         1         2    0.4649   -0.5206    1.0555         0         0
+% end
+
+% frame   9
+% time 4.5000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.8187   -0.0562   -0.9368         0         0
+         1         2    0.5146   -0.5245    1.0822         0         0
+% end
+
+% frame   10
+% time 5.0000
+% report solid:hands
+%    class  identity      posX      posY      posZ   nb_hand   nb_link
+         1         1   -2.7258   -0.0739   -1.0218         0         0
+         1         2    0.7118   -0.4827    0.9714         0         0
+% end

@@ -1,0 +1,48 @@
+
+% frame   0
+% time 0.0000
+% report system
+% class                  count  vertices   largest
+actinA                       4       364        91
+actinB                       2        22        11
+% end
+
+% frame   1
+% time 1.0000
+% report system
+% class                  count  vertices   largest
+actinA                       4       364        91
+actinB                       2        22        11
+% end
+
+% frame   2
+% time 2.0000
+% report system
+% class                  count  vertices   largest
+actinA                       4       364        91
+actinB                       2        22        11
+% end
+
+% frame   3
+% time 3.0000
+% report system
+% class                  count  vertices   largest
+actinA                       4       364        91
+actinB                       2        22        11
+% end
+
+% frame   4
+% time 4.0000
+% report system
+% class                  count  vertices   largest
+actinA                       4       364        91
+actinB                       2        22        11
+% end
+
+% frame   5
+% time 5.0000
+% report system
+% class                  count  vertices   largest
+actinA                       4       364        91
+actinB                       2        22        11
+% end
