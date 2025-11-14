@@ -12,6 +12,15 @@ Installation
       $ git clone https://gitlab.gwdg.de/vadakkeputha/csmparser
       $ cd csmparser
 
+#. Add git hooks to update version whenever a commits are changed
+
+   .. code-block:: sh
+
+      $ git config --local core.hooksPath .githooks/ && .githooks/post-commit
+   
+   .. note::
+      Without the hooks, version will not contain commit information, but instead simply return "vX.Y.Z".
+
 #. Create a python virtual environment for installing the package
 
    .. code-block:: sh
