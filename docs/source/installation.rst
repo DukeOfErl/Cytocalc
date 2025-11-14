@@ -12,7 +12,7 @@ Installation
       $ git clone https://gitlab.gwdg.de/vadakkeputha/csmparser
       $ cd csmparser
 
-#. Add git hooks to update version whenever a commits are changed
+#. Add git hooks for automatic updates of the current Cytocalc version and commit hash (to save in plots metadata for provenance)
 
    .. code-block:: sh
 
