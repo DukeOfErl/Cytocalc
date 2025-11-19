@@ -1,5 +1,6 @@
 import matplotlib
 import seaborn as sns
+import warnings
 from cytocalc import __version__
 
 def preparePlots():
@@ -26,4 +27,5 @@ def savefig(*args, **kwargs):
     elif args[0].endswith(".pdf"):
         matplotlib.pyplot.savefig(*args, metadata={'Creator': f'Cytocalc {__version__}', **kwargs})
     else:
+        warnings.warn(f"\033[93mMetadata about Cytocalc version will not be saved for formats other than pdf and png\033[0m", UserWarning)
         matplotlib.pyplot.savefig(*args, **kwargs)
