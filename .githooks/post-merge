@@ -1,0 +1,8 @@
+#!/bin/bash
+
+set -e
+version=$(git describe --tag)
+#replace "-{dist}-g" with "+"
+ver=$(echo $version | sed 's/-\w*-g/\+/')
+
+echo '__version__ = "'$ver'"' > src/cytocalc/_version.py
