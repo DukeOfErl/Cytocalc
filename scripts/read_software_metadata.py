@@ -2,8 +2,10 @@
 # read software metadata from a png/pdf files and print it
 
 import sys
+
 from PIL import Image
 from pypdf import PdfReader
+
 args = sys.argv[1:]
 
 helptext = """
@@ -16,7 +18,7 @@ Example: read_software_metadata.py plot1.png plot2.pdf
 if "-h" in args or "--help" in args or len(args) == 0:
     print(helptext)
     sys.exit(0)
-    
+
 for file in args:
     if file.endswith(".png"):
         try:

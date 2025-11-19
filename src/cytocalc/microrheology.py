@@ -1,17 +1,19 @@
-""" Functions for extracting viscoelasticity from microrheology measurements """
+"""Functions for extracting viscoelasticity from microrheology measurements"""
 
-from derivative import dxdt
 import numpy as np
 import numpy.typing as npt
+from derivative import dxdt
 
 
-def msd_to_g_star(times: npt.NDArray[float],
-                  msd: npt.NDArray[float],
-                  radius: float,
-                  viscosity: float = 0,
-                  method: str = "evans",
-                  **kwargs) -> (npt.NDArray[float], npt.NDArray[complex]):
-    """ 
+def msd_to_g_star(
+    times: npt.NDArray[float],
+    msd: npt.NDArray[float],
+    radius: float,
+    viscosity: float = 0,
+    method: str = "evans",
+    **kwargs,
+) -> (npt.NDArray[float], npt.NDArray[complex]):
+    """
     Extracts Complex Shear Modulus G* (in Pa) from the MSD of a probe.
 
     Mason's method: Approximate G* using a truncated power-law expansion. Ref: :func:`_msd_to_g_star_mason`
@@ -31,7 +33,9 @@ def msd_to_g_star(times: npt.NDArray[float],
     """
     match method:
         case "evans":
-            omegas, g_star = _msd_to_g_star_evans(times, msd, radius, viscosity, **kwargs)
+            omegas, g_star = _msd_to_g_star_evans(
+                times, msd, radius, viscosity, **kwargs
+            )
         case "mason":
             omegas, g_star = _msd_to_g_star_mason(times, msd, radius, **kwargs)
         case _:
@@ -39,12 +43,13 @@ def msd_to_g_star(times: npt.NDArray[float],
     return omegas, g_star
 
 
-def _msd_to_g_star_evans(times: npt.NDArray[float],
-                         msd: npt.NDArray[float],
-                         radius: float,
-                         viscosity: float = 1,
-                         **kwargs) -> (npt.NDArray[float], npt.NDArray[complex]):
-
+def _msd_to_g_star_evans(
+    times: npt.NDArray[float],
+    msd: npt.NDArray[float],
+    radius: float,
+    viscosity: float = 1,
+    **kwargs,
+) -> (npt.NDArray[float], npt.NDArray[complex]):
     """
     Extract G* from MSD using Evans' method
     """
@@ -69,12 +74,20 @@ def _msd_to_g_star_evans(times: npt.NDArray[float],
         """
         Elongate the array based on the final slope of the MSD
         """
-        slope = (msd_array[-1] - msd_array[-1 - threshold]) / (times_array[-1] - times_array[-1 - threshold])
+        slope = (msd_array[-1] - msd_array[-1 - threshold]) / (
+            times_array[-1] - times_array[-1 - threshold]
+        )
         del_t = times_array[-1] - times_array[-2]
 
-        extended_times = np.linspace(times_array[-1] + del_t, times_array[-1] + steps * del_t, steps)
-        extended_msd = np.linspace(msd_array[-1] + slope * del_t, msd_array[-1] + steps * slope * del_t, steps)
-        return np.concatenate((times_array, extended_times)), np.concatenate((msd_array, extended_msd))
+        extended_times = np.linspace(
+            times_array[-1] + del_t, times_array[-1] + steps * del_t, steps
+        )
+        extended_msd = np.linspace(
+            msd_array[-1] + slope * del_t, msd_array[-1] + steps * slope * del_t, steps
+        )
+        return np.concatenate((times_array, extended_times)), np.concatenate(
+            (msd_array, extended_msd)
+        )
 
     def init_value_interp(times_array, msd_array):
         """
@@ -88,7 +101,7 @@ def _msd_to_g_star_evans(times: npt.NDArray[float],
         return new_times, new_msd
 
     new_times, new_msd = init_value_interp(*interpolate(*elongate(times, msd)))
-    omegas = 1/times
+    omegas = 1 / times
     kT = 0.0042  # pN.um
     J = (np.pi * radius / kT) * new_msd  # in units
 
@@ -100,9 +113,14 @@ def _msd_to_g_star_evans(times: npt.NDArray[float],
         return A
 
     def get_GstarMSD(times, Jave):
-        NT = len(times) # times is from 0 to Tmax
+        NT = len(times)  # times is from 0 to Tmax
         threshold = 1
-        eta = np.mean([(times[i] - times[i-1]) / (Jave[i] - Jave[i-1]) for i in range(NT-threshold, NT)])
+        eta = np.mean(
+            [
+                (times[i] - times[i - 1]) / (Jave[i] - Jave[i - 1])
+                for i in range(NT - threshold, NT)
+            ]
+        )
 
         t = times[1:]
 
@@ -110,7 +128,19 @@ def _msd_to_g_star_evans(times: npt.NDArray[float],
         J = Jave[1:]
 
         def den(w):
-            return 1j * w * J0 + (1 - np.exp(-1j * w * t[0])) * (J[0] - J0) / t[0] + np.exp(-1j * w * t[-1]) / eta + sum([(J[k] - J[k-1]) / (t[k] - t[k-1]) * (np.exp(-1j * w * t[k-1]) - np.exp(-1j * w * t[k])) for k in range(1, NT - 1)])
+            return (
+                1j * w * J0
+                + (1 - np.exp(-1j * w * t[0])) * (J[0] - J0) / t[0]
+                + np.exp(-1j * w * t[-1]) / eta
+                + sum(
+                    [
+                        (J[k] - J[k - 1])
+                        / (t[k] - t[k - 1])
+                        * (np.exp(-1j * w * t[k - 1]) - np.exp(-1j * w * t[k]))
+                        for k in range(1, NT - 1)
+                    ]
+                )
+            )
 
         def Gstar(w):
             return 1j * w / den(w)
@@ -124,10 +154,9 @@ def _msd_to_g_star_evans(times: npt.NDArray[float],
     return omegas, g_star
 
 
-def _msd_to_g_star_mason(times: npt.NDArray[float],
-                         msd: npt.NDArray[float],
-                         radius: float,
-                         **kwargs) -> (npt.NDArray[float], npt.NDArray[complex]):
+def _msd_to_g_star_mason(
+    times: npt.NDArray[float], msd: npt.NDArray[float], radius: float, **kwargs
+) -> (npt.NDArray[float], npt.NDArray[complex]):
     """
     Extract G* from MSD using Mason's method
 
@@ -141,19 +170,25 @@ def _msd_to_g_star_mason(times: npt.NDArray[float],
     msd = msd[np.where(times > 0)]
     times = times[times > 0]
 
-    omegas = 1/times
+    omegas = 1 / times
     log_times = np.log(times)
     log_msd = np.log(msd)
 
-    def gamma(alpha): # from [1]
-        return 0.457*np.power((1+alpha),2) - 1.36*(1+alpha) + 1.9
+    def gamma(alpha):  # from [1]
+        return 0.457 * np.power((1 + alpha), 2) - 1.36 * (1 + alpha) + 1.9
 
     # TO-DO: Possibly allow tuning of dxdt parameters? Currently chosen to match previous
     # hand-rolled derivative calculation
-    alphas = dxdt(log_msd, log_times, kind="savitzky_golay", left=0.5, right=0.5, order=2)
+    alphas = dxdt(
+        log_msd, log_times, kind="savitzky_golay", left=0.5, right=0.5, order=2
+    )
 
-    g_elastic = 0.0042*np.cos(np.pi*alphas/2) / (np.pi * radius * msd * gamma(alphas))
-    g_viscous = 0.0042*np.sin(np.pi*alphas/2) / (np.pi * radius * msd * gamma(alphas))
-    g_star = g_elastic + 1j*g_viscous
+    g_elastic = (
+        0.0042 * np.cos(np.pi * alphas / 2) / (np.pi * radius * msd * gamma(alphas))
+    )
+    g_viscous = (
+        0.0042 * np.sin(np.pi * alphas / 2) / (np.pi * radius * msd * gamma(alphas))
+    )
+    g_star = g_elastic + 1j * g_viscous
 
     return omegas, g_star
