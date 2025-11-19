@@ -164,3 +164,6 @@ cython_debug/
 
 # do not version control versioning
 src/cytocalc/_version.py
+
+#VS code
+*.code-workspace
