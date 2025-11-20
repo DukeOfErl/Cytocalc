@@ -1,3 +1,9 @@
+Version 0.2.0 (2025.11.19):
+- Tests
+- Microrheology functions
+- More comprehensive report parsing
+- Plotting wrappers (also providing  provenance metadata)
+
 Version 0.1.1 (2025.04.29):
 - Updated docs: README
 - New Developer's guide

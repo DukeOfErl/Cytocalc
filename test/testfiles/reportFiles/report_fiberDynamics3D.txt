@@ -1,0 +1,48 @@
+
+% frame   0
+% time 0.0000
+% report fiber:dynamic
+% fiber_end     total    static     green    yellow    orange       red
+plus_end           6         6         0         0         0         0
+minus_end          6         6         0         0         0         0
+% end
+
+% frame   1
+% time 1.0000
+% report fiber:dynamic
+% fiber_end     total    static     green    yellow    orange       red
+plus_end           6         6         0         0         0         0
+minus_end          6         6         0         0         0         0
+% end
+
+% frame   2
+% time 2.0000
+% report fiber:dynamic
+% fiber_end     total    static     green    yellow    orange       red
+plus_end           6         6         0         0         0         0
+minus_end          6         6         0         0         0         0
+% end
+
+% frame   3
+% time 3.0000
+% report fiber:dynamic
+% fiber_end     total    static     green    yellow    orange       red
+plus_end           6         6         0         0         0         0
+minus_end          6         6         0         0         0         0
+% end
+
+% frame   4
+% time 4.0000
+% report fiber:dynamic
+% fiber_end     total    static     green    yellow    orange       red
+plus_end           6         6         0         0         0         0
+minus_end          6         6         0         0         0         0
+% end
+
+% frame   5
+% time 5.0000
+% report fiber:dynamic
+% fiber_end     total    static     green    yellow    orange       red
+plus_end           6         6         0         0         0         0
+minus_end          6         6         0         0         0         0
+% end
