@@ -15,6 +15,7 @@ class CSMFrame:
         self.data = pandas_obj
         self._npobj = self._get_pos_nparray()
         self.time = None  # time after simulation started
+        self.network = FrameAnalyzerNetwork(self)
 
     def _get_pos_nparray(self):
         """
@@ -34,9 +35,9 @@ class CSMFrame:
     def compute_com(self):
         """returns centre of mass of all filaments together (uniform mass)"""
         warnings.warn("Deprecated. Use FrameAnalyzerNetwork(frame).center_of_mass() instead", DeprecationWarning)
-        return FrameAnalyzerNetwork(self).center_of_mass()
+        return self.network.center_of_mass()
 
     def compute_radius(self):
         """returns a measure of "network radius" of filaments (see appendix of Belmonte et al. Mol Syst Biol. 2017 Sep 27;13(9):941. doi: 10.15252/msb.20177796 in https://pmc.ncbi.nlm.nih.gov/articles/instance/5615920/bin/MSB-13-941-s001.pdf)"""
         warnings.warn("Deprecated. Use FrameAnalyzerNetwork(frame).radius() instead", DeprecationWarning)
-        return FrameAnalyzerNetwork(self).radius()
+        return self.network.radius()

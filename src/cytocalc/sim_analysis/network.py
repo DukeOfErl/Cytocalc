@@ -1,7 +1,6 @@
 import warnings
 from scipy.stats import linregress
 from cytocalc.sim_analysis.base import SimAnalyzerBase
-from cytocalc.frame_analysis.network import FrameAnalyzerNetwork
 
 class SimAnalyzerNetwork(SimAnalyzerBase):
     """
@@ -19,7 +18,7 @@ class SimAnalyzerNetwork(SimAnalyzerBase):
         radius = []
         for frame in self.sim.frames[start_frame:end_frame]:
             time.append(frame.time)
-            radius.append(FrameAnalyzerNetwork(frame).radius())
+            radius.append(frame.network.radius())
         fit = linregress(time, radius)
         # warn if R^2 value is low
         if (fit.rvalue) ** 2 <= r_sq:
