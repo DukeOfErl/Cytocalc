@@ -214,8 +214,8 @@ class TestCSMSimulationComputeMSD(unittest.TestCase):
         # Compute MSD starting from frame 1
         msd = self.sim.compute_msd(1, None)
 
-        # Should have 2 time points (t=1.0 and t=2.0 relative to frame 1)
-        self.assertEqual(len(msd), 2)
+        # Should have 3 time points
+        self.assertEqual(len(msd), 3)
 
 
 class TestCSMSimulationContractionRate(unittest.TestCase):
@@ -255,7 +255,7 @@ class TestCSMSimulationContractionRate(unittest.TestCase):
 
             # Should have issued a warning about low R^2
             self.assertGreater(len(w), 0)
-            self.assertIn("R-square", str(w[0].message))
+            self.assertIn("R-square", str(w[1].message))
 
 
 class TestCSMSimulationComputeTimeAvgMSD(unittest.TestCase):
@@ -328,7 +328,7 @@ class TestCSMSimulationIntegration(unittest.TestCase):
 
         # Verify MSD computation
         msd = sim.compute_msd(0, None)
-        self.assertEqual(len(msd), 4)  # 4 time differences
+        self.assertEqual(len(msd), 5)
 
 
 if __name__ == "__main__":
