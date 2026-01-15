@@ -91,7 +91,6 @@ class CSMParser:
                     column_headers = line.split()
                     column_headers.remove(r"%")
                     data_pattern = _generate_data_pattern(*column_headers)
-                    print(f"Generated data pattern: {data_pattern}")
                     indexLine = 0
 
                 # To-Do: This is very fragile: idea is to trigger a data pattern

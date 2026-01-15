@@ -6,12 +6,11 @@ import warnings
 from bisect import insort
 from typing import List
 
-import freud
 import numpy as np
-import pandas as pd
-from scipy.stats import linregress
 
-import cytocalc.csmframe
+from cytocalc.sim_analysis.msd import SimAnalyzerMSD
+from cytocalc.sim_analysis.misc import SimAnalyzerMisc
+from cytocalc.sim_analysis.network import SimAnalyzerNetwork
 
 
 class CSMSimulation:
@@ -38,18 +37,10 @@ class CSMSimulation:
     def contraction_rate(self, start_frame=None, end_frame=None, r_sq=0.9):
         """Obtain the contraction rate (rate of decrease in radius of network)
         between start_frame and end_frame"""
-        time = []
-        radius = []
-        for frame in self.frames[start_frame:end_frame]:
-            time.append(frame.time)
-            radius.append(frame.compute_radius())
-        fit = linregress(time, radius)
-        # warn if R^2 value is low
-        if (fit.rvalue) ** 2 <= r_sq:
-            warnings.warn("R-square value is too low!")
-        return fit.slope
+        warnings.warn("Deprecated. Use SimAnalyzerNetwork(sim).contraction_rate() instead", DeprecationWarning)
+        return SimAnalyzerNetwork(self).contraction_rate(start_frame, end_frame, r_sq)
 
-    def compute_msd(self, start_frame: int = 0, end_frame: int = -1):
+    def compute_msd(self, start_frame: int = 0, end_frame: int = -1, box_size: List[float] = []):
         """
         Compute Mean Squared Displacement (direct) of objects.
 
@@ -57,18 +48,11 @@ class CSMSimulation:
         :param end_frame: int, frame at which MSD calculation ends, defaults to the last (-1) frame
         :return: dict, with time difference as key and corresponding MSD as value
         """
-        init_frame = self.frames[start_frame]
-        init_disp = init_frame._npobj
-
-        msd_vs_time = {}
-        for frame in self.frames[start_frame + 1 : end_frame]:
-            time = round(
-                frame.time - init_frame.time, 4
-            )  # time diff between start and curr frame
-            disp = frame._npobj - init_disp
-            msd = np.mean(np.sum(disp**2, axis=1))
-            msd_vs_time[time] = msd
-        return msd_vs_time
+        warnings.warn("Deprecated. Use SimAnalyzerMSD(sim).msd() instead", DeprecationWarning)
+        return SimAnalyzerMSD(self).msd(start_frame = start_frame,
+                                        end_frame   = end_frame,
+                                        box_size    = box_size,
+                                        mode        = 'direct')
 
     def compute_time_avg_msd(
         self, start_frame: int = 0, end_frame: int = -1, box_size: List[float] = []
@@ -84,33 +68,11 @@ class CSMSimulation:
         :param box_size: List[float], dimensions of box (assumes periodicty), ignore if non-periodic
         :return: dict, with time difference as key and corresponding MSD as value
         """
-        init_frame = self.frames[start_frame]
-
-        sim_array = self.get_np_object(start_frame, end_frame)
-
-        # freud isn't thread_safe, breaks if we multithread elsewhere
-        # so we disable multithreading in freud
-        freud.parallel.NumThreads(1)
-
-        msd_vs_DeltaT = {}
-
-        if not box_size:
-            # no box size specified, assume non-periodic
-            t_avg_msd = freud.msd.MSD().compute(sim_array).msd
-        else:
-            box = freud.Box.from_box(
-                box_size, dimensions=3
-            )  # our position data is always in 3D
-            t_avg_msd = freud.msd.MSD(box).compute(sim_array).msd
-
-        # return timestamps along with MSD
-        for count, frame in enumerate(self.frames[start_frame:end_frame]):
-            time = (
-                frame.time - init_frame.time
-            )  # time diff between start and curr frame
-            msd_vs_DeltaT[time] = t_avg_msd[count]
-
-        return msd_vs_DeltaT
+        warnings.warn("Deprecated. Use SimAnalyzerMSD(sim).msd() instead", DeprecationWarning)
+        return SimAnalyzerMSD(self).msd(start_frame = start_frame,
+                                        end_frame   = end_frame,
+                                        box_size    = box_size,
+                                        mode        = 'window')
 
     def bound_couple_vs_time(self, start_frame: int = 0, end_frame: int = -1):
         """
@@ -120,7 +82,5 @@ class CSMSimulation:
         :param end_frame: int, frame at which calculation ends, defaults to the last (-1) frame
         :return: dict, with time as key and corresponding bound crosslinker count `s value
         """
-        AA_vs_time = {}
-        for frame in self.frames[start_frame:end_frame]:
-            AA_vs_time[frame.time] = int(frame.data["AA"].iloc[0])
-        return AA_vs_time
+        warnings.warn("Deprecated. Use SimAnalyzerMisc(sim).bound_couple_vs_time() instead", DeprecationWarning)
+        return SimAnalyzerMisc(self).bound_couple_vs_time(start_frame, end_frame)
